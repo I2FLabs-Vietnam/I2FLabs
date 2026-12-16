@@ -16,6 +16,147 @@ const QUOTE_PALETTE = Array.from({ length: QUOTE_ALPHA_BUCKETS }, (_, i) => {
   return `rgba(220, 225, 235, ${alpha.toFixed(3)})`;
 });
 
+const GRID_VERT_SHADER = `#version 300 es
+precision highp float;
+
+layout(location = 0) in vec2 aPos;
+
+uniform vec2 uViewportPx;
+uniform vec2 uGrid;
+uniform float uStep;
+uniform float uBoxSize;
+uniform float uDpr;
+uniform float uPhase;
+uniform vec2 uPointerPx;
+uniform float uPointerInt;
+uniform float uSpotRadius;
+uniform sampler2D uFallTex;
+
+out float vAlpha;
+
+float hashCell(float r, float c) {
+  float h = sin(r * 127.1 + c * 311.7) * 43758.5453123;
+  return fract(h);
+}
+
+void main() {
+  float idx = float(gl_InstanceID);
+  float cols = uGrid.x;
+  float r = floor(idx / cols);
+  float c = idx - r * cols;
+
+  float x = c * uStep;
+  float y = r * uStep;
+  float ny = (y + uBoxSize * 0.5) / max(uViewportPx.y, 1.0);
+  float edgeFade = clamp(ny * 4.2, 0.0, 1.0) * clamp((1.0 - ny) * 3.6, 0.0, 1.0);
+  if (edgeFade <= 0.02) {
+    vAlpha = 0.0;
+    gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
+    return;
+  }
+
+  float fall = texelFetch(uFallTex, ivec2(int(c), int(r)), 0).r;
+  if (fall >= 0.985) {
+    vAlpha = 0.0;
+    gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
+    return;
+  }
+
+  float nx = (x + uBoxSize * 0.5) / max(uViewportPx.x, 1.0);
+  float diag = nx * 0.9 + ny * 0.65;
+  float wave = pow(0.5 + 0.5 * sin(diag * 6.4 - uPhase), 2.2);
+
+  float pointerGlow = 0.0;
+  if (uPointerInt > 0.005) {
+    vec2 d = vec2(x, y) + uBoxSize * 0.5 - uPointerPx;
+    float dist = length(d);
+    pointerGlow = max(0.0, 1.0 - dist / uSpotRadius) * uPointerInt;
+  }
+
+  float drawX = x;
+  float drawY = y;
+  float drawSize = uBoxSize;
+  float fractureEdgeBoost = 0.0;
+  float fallAlphaFactor = 1.0;
+
+  if (fall > 0.002) {
+    float seed = hashCell(r, c);
+    float easeFall = fall * fall;
+    float dropY = easeFall * (34.0 + seed * 22.0) * uDpr;
+    float driftX = easeFall * (seed - 0.5) * 16.0 * uDpr;
+    float scale = max(0.15, 1.0 - fall * 0.85);
+    drawSize = max(1.0, floor(uBoxSize * scale + 0.5));
+    float halfOffset = (uBoxSize - drawSize) * 0.5;
+    drawX = floor(x + driftX + halfOffset + 0.5);
+    drawY = floor(y + dropY + halfOffset + 0.5);
+    fractureEdgeBoost = fall < 0.45 ? (1.0 - fall / 0.45) * 0.075 : 0.0;
+    fallAlphaFactor = 1.0 - fall;
+  }
+
+  float alpha = (0.014 + wave * 0.048 + pointerGlow * 0.11 + fractureEdgeBoost) * edgeFade * fallAlphaFactor;
+  if (alpha < 0.01) {
+    vAlpha = 0.0;
+    gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
+    return;
+  }
+
+  vAlpha = alpha;
+  vec2 pxPos = vec2(drawX, drawY) + aPos * drawSize;
+  vec2 ndc = (pxPos / uViewportPx) * 2.0 - 1.0;
+  gl_Position = vec4(ndc.x, -ndc.y, 0.0, 1.0);
+}
+`;
+
+const GRID_FRAG_SHADER = `#version 300 es
+precision mediump float;
+
+in float vAlpha;
+out vec4 outColor;
+
+void main() {
+  if (vAlpha <= 0.0) discard;
+  outColor = vec4(vec3(0.862745, 0.882353, 0.921569) * vAlpha, vAlpha);
+}
+`;
+
+function compileShader(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader | null {
+  const shader = gl.createShader(type);
+  if (!shader) return null;
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    gl.deleteShader(shader);
+    return null;
+  }
+  return shader;
+}
+
+function createGridProgram(gl: WebGL2RenderingContext): WebGLProgram | null {
+  const vert = compileShader(gl, gl.VERTEX_SHADER, GRID_VERT_SHADER);
+  const frag = compileShader(gl, gl.FRAGMENT_SHADER, GRID_FRAG_SHADER);
+  if (!vert || !frag) {
+    if (vert) gl.deleteShader(vert);
+    if (frag) gl.deleteShader(frag);
+    return null;
+  }
+  const program = gl.createProgram();
+  if (!program) {
+    gl.deleteShader(vert);
+    gl.deleteShader(frag);
+    return null;
+  }
+  gl.attachShader(program, vert);
+  gl.attachShader(program, frag);
+  gl.linkProgram(program);
+  gl.deleteShader(vert);
+  gl.deleteShader(frag);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    gl.deleteProgram(program);
+    return null;
+  }
+  return program;
+}
+
 interface ClosingQuoteSectionProps {
   onBackToTop: () => void;
 }
@@ -25,6 +166,13 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
   const sectionRef = useRef<HTMLElement | null>(null);
   const quoteRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const cachedRectRef = useRef<{ left: number; top: number; width: number; height: number; dirty: boolean }>({
+    left: 0,
+    top: 0,
+    width: 0,
+    height: 0,
+    dirty: true,
+  });
   const pointerRef = useRef({
     x: 0.5,
     y: 0.5,
@@ -102,44 +250,116 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
     { scope: quoteRef }
   );
 
-  // Tightly-packed micro-square grid with fluid 60-120fps diagonal wave & cursor spotlight
+  // 1-Draw-Call WebGL2 Instanced Micro-Square Grid + Sparse Crumble Physics (Canvas 2D fallback)
   useEffect(() => {
     const section = sectionRef.current;
     const canvas = canvasRef.current;
     if (!section || !canvas) return;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const gl = canvas.getContext('webgl2', {
+      alpha: true,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      powerPreference: 'high-performance',
+      premultipliedAlpha: true,
+    });
+    const program = gl ? createGridProgram(gl) : null;
+    const ctx = !gl || !program ? canvas.getContext('2d') : null;
+    if ((!gl || !program) && !ctx) return;
 
     const prefersReducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let reducedMotion = prefersReducedQuery.matches;
     let isVisible = false;
     let isDocHidden = document.hidden;
+    let isContextLost = false;
     let rafId: number | null = null;
     let lastTime = performance.now();
     let elapsed = 0;
 
     let width = 0;
     let height = 0;
+    let fbWidth = 0;
+    let fbHeight = 0;
+    let currentDpr = 1;
     let cols = 0;
     let rows = 0;
-    const step = 10; // 8px square + 2px hairline gap
-    const boxSize = 8;
+    let stepDev = 10;
+    let boxDev = 9;
+    let step = 10;
+    let boxSize = 9;
     const spotlightRadius = 210;
-    const spotlightRadiusSq = spotlightRadius * spotlightRadius;
     const crumbleRadius = 132;
     const crumbleRadiusSq = crumbleRadius * crumbleRadius;
 
-    let rowEdgeFade = new Float32Array(0);
-    let rowDiag = new Float32Array(0);
-    let colDiag = new Float32Array(0);
     let cellFall = new Float32Array(0);
     let cellVel = new Float32Array(0);
     let cellWait = new Float32Array(0);
     let cellSeed = new Float32Array(0);
+    let cellActiveFlag = new Uint8Array(0);
+    const activeCells: number[] = [];
+    let fallTexBytes = new Uint8Array(0);
+    let fallTexDirty = false;
+
+    // Fallback Canvas 2D buffers (unused when WebGL2 is active)
+    let rowEdgeFade = new Float32Array(0);
+    let rowDiag = new Float32Array(0);
+    let colDiag = new Float32Array(0);
     const bucketCounts = new Int32Array(QUOTE_ALPHA_BUCKETS);
-    // Stride 3 per cell: [x, y, size]
-    let bucketCoords: Int16Array[] = Array.from({ length: QUOTE_ALPHA_BUCKETS }, () => new Int16Array(0));
+    let bucketCoords: Int16Array[] = [];
+
+    // WebGL2 handles
+    let vao: WebGLVertexArrayObject | null = null;
+    let vbo: WebGLBuffer | null = null;
+    let fallTex: WebGLTexture | null = null;
+    let uViewportPxLoc: WebGLUniformLocation | null = null;
+    let uGridLoc: WebGLUniformLocation | null = null;
+    let uStepLoc: WebGLUniformLocation | null = null;
+    let uBoxSizeLoc: WebGLUniformLocation | null = null;
+    let uDprLoc: WebGLUniformLocation | null = null;
+    let uPhaseLoc: WebGLUniformLocation | null = null;
+    let uPointerPxLoc: WebGLUniformLocation | null = null;
+    let uPointerIntLoc: WebGLUniformLocation | null = null;
+    let uSpotRadiusLoc: WebGLUniformLocation | null = null;
+    let uFallTexLoc: WebGLUniformLocation | null = null;
+
+    if (gl && program) {
+      vao = gl.createVertexArray();
+      vbo = gl.createBuffer();
+      fallTex = gl.createTexture();
+
+      gl.bindVertexArray(vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1]),
+        gl.STATIC_DRAW
+      );
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.bindVertexArray(null);
+
+      gl.bindTexture(gl.TEXTURE_2D, fallTex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+      uViewportPxLoc = gl.getUniformLocation(program, 'uViewportPx');
+      uGridLoc = gl.getUniformLocation(program, 'uGrid');
+      uStepLoc = gl.getUniformLocation(program, 'uStep');
+      uBoxSizeLoc = gl.getUniformLocation(program, 'uBoxSize');
+      uDprLoc = gl.getUniformLocation(program, 'uDpr');
+      uPhaseLoc = gl.getUniformLocation(program, 'uPhase');
+      uPointerPxLoc = gl.getUniformLocation(program, 'uPointerPx');
+      uPointerIntLoc = gl.getUniformLocation(program, 'uPointerInt');
+      uSpotRadiusLoc = gl.getUniformLocation(program, 'uSpotRadius');
+      uFallTexLoc = gl.getUniformLocation(program, 'uFallTex');
+
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.clearColor(0, 0, 0, 0);
+    }
 
     const hashCell = (r: number, c: number): number => {
       const h = Math.sin(r * 127.1 + c * 311.7) * 43758.5453123;
@@ -147,38 +367,36 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      currentDpr = Math.min(window.devicePixelRatio || 1, gl ? 2 : 1.5);
       width = canvas.clientWidth;
       height = canvas.clientHeight;
       if (width <= 0 || height <= 0) return;
 
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cols = Math.ceil(width / step);
-      rows = Math.ceil(height / step);
+      fbWidth = Math.round(width * currentDpr);
+      fbHeight = Math.round(height * currentDpr);
+      canvas.width = fbWidth;
+      canvas.height = fbHeight;
+      cachedRectRef.current.dirty = true;
 
-      rowEdgeFade = new Float32Array(rows);
-      rowDiag = new Float32Array(rows);
-      for (let r = 0; r < rows; r++) {
-        const ny = (r * step + boxSize * 0.5) / height;
-        const fade = Math.min(1, ny * 4.2) * Math.min(1, (1 - ny) * 3.6);
-        rowEdgeFade[r] = fade > 0.02 ? fade : 0;
-        rowDiag[r] = ny * 0.65;
-      }
+      // Snap both square size and hairline gap to exact integer device pixels (zero subpixel banding)
+      stepDev = Math.max(3, Math.round(9.5 * currentDpr));
+      const gapDev = Math.max(1, Math.round(1.25 * currentDpr));
+      boxDev = Math.max(2, stepDev - gapDev);
+      step = stepDev / currentDpr;
+      boxSize = boxDev / currentDpr;
 
-      colDiag = new Float32Array(cols);
-      for (let c = 0; c < cols; c++) {
-        const nx = (c * step + boxSize * 0.5) / width;
-        colDiag[c] = nx * 0.9;
-      }
-
+      cols = Math.ceil(fbWidth / stepDev);
+      rows = Math.ceil(fbHeight / stepDev);
       const maxCells = rows * cols;
+
       if (cellSeed.length !== maxCells) {
         cellFall = new Float32Array(maxCells);
         cellVel = new Float32Array(maxCells);
         cellWait = new Float32Array(maxCells);
         cellSeed = new Float32Array(maxCells);
+        cellActiveFlag = new Uint8Array(maxCells);
+        activeCells.length = 0;
+        fallTexBytes = new Uint8Array(maxCells);
         for (let r = 0; r < rows; r++) {
           const rowBase = r * cols;
           for (let c = 0; c < cols; c++) {
@@ -187,102 +405,185 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
         }
       }
 
-      const needed = maxCells * 3;
-      if (bucketCoords[0].length < needed) {
-        bucketCoords = Array.from({ length: QUOTE_ALPHA_BUCKETS }, () => new Int16Array(needed));
+      if (gl && program && fallTex) {
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.bindTexture(gl.TEXTURE_2D, fallTex);
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+        gl.texImage2D(
+          gl.TEXTURE_2D,
+          0,
+          gl.R8,
+          cols,
+          rows,
+          0,
+          gl.RED,
+          gl.UNSIGNED_BYTE,
+          fallTexBytes
+        );
+        fallTexDirty = false;
+      } else if (ctx) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        rowEdgeFade = new Float32Array(rows);
+        rowDiag = new Float32Array(rows);
+        for (let r = 0; r < rows; r++) {
+          const ny = (r * stepDev + boxDev * 0.5) / fbHeight;
+          const fade = Math.min(1, ny * 4.2) * Math.min(1, (1 - ny) * 3.6);
+          rowEdgeFade[r] = fade > 0.02 ? fade : 0;
+          rowDiag[r] = ny * 0.65;
+        }
+        colDiag = new Float32Array(cols);
+        for (let c = 0; c < cols; c++) {
+          const nx = (c * stepDev + boxDev * 0.5) / fbWidth;
+          colDiag[c] = nx * 0.9;
+        }
+        const needed = maxCells * 3;
+        if (bucketCoords.length === 0 || bucketCoords[0].length < needed) {
+          bucketCoords = Array.from({ length: QUOTE_ALPHA_BUCKETS }, () => new Int16Array(needed));
+        }
       }
     };
 
-    const drawFrame = (dt: number) => {
-      if (width <= 0 || height <= 0) return;
-
-      // Responsive pointer tracking for crisp fracture trail + smooth intensity decay
-      const posDamp = 1 - Math.exp(-20 * dt);
-      const fadeDamp = 1 - Math.exp(-8.5 * dt);
-      const p = pointerRef.current;
-      p.x += (p.targetX - p.x) * posDamp;
-      p.y += (p.targetY - p.y) * posDamp;
-      p.intensity += (p.targetIntensity - p.intensity) * fadeDamp;
-
-      ctx.clearRect(0, 0, width, height);
-      bucketCounts.fill(0);
-
-      const hasPointer = p.intensity > 0.005 && !reducedMotion;
-      const canCrumble = p.targetIntensity > 0.5 && p.intensity > 0.12 && !reducedMotion;
-      const px = p.x * width;
-      const py = p.y * height;
-      const phaseShift = elapsed * 0.95;
+    const stepSparseCrumble = (dt: number, px: number, py: number, canCrumble: boolean) => {
       const velDecay = Math.exp(-10 * dt);
+
+      // 1. Trigger ONLY cells inside the small pointer crumble bounding box (~27x27 max)
+      if (canCrumble) {
+        const cMin = Math.max(0, Math.floor((px - crumbleRadius) / step));
+        const cMax = Math.min(cols - 1, Math.ceil((px + crumbleRadius) / step));
+        const rMin = Math.max(0, Math.floor((py - crumbleRadius) / step));
+        const rMax = Math.min(rows - 1, Math.ceil((py + crumbleRadius) / step));
+
+        for (let r = rMin; r <= rMax; r++) {
+          const dy = r * step + boxSize * 0.5 - py;
+          const dySq = dy * dy;
+          if (dySq >= crumbleRadiusSq) continue;
+          const rowBase = r * cols;
+
+          for (let c = cMin; c <= cMax; c++) {
+            const dx = c * step + boxSize * 0.5 - px;
+            const distSq = dx * dx + dySq;
+            if (distSq >= crumbleRadiusSq) continue;
+
+            const idx = rowBase + c;
+            const seed = cellSeed[idx];
+            const proximity = 1 - Math.sqrt(distSq) / crumbleRadius;
+            if (proximity * 1.15 - seed * 0.24 > 0.08) {
+              if (cellActiveFlag[idx] === 0) {
+                cellActiveFlag[idx] = 1;
+                activeCells.push(idx);
+              }
+              cellVel[idx] = Math.min(4.6, cellVel[idx] + (6.8 + proximity * 9.2) * dt);
+              cellFall[idx] = Math.min(1, cellFall[idx] + cellVel[idx] * dt);
+              cellWait[idx] = 0.24 + seed * 0.36;
+              fallTexBytes[idx] = Math.round(cellFall[idx] * 255);
+              fallTexDirty = true;
+            }
+          }
+        }
+      }
+
+      // 2. Recover ONLY active cells (0 iterations when idle!)
+      for (let i = activeCells.length - 1; i >= 0; i--) {
+        const idx = activeCells[i];
+        const seed = cellSeed[idx];
+
+        // Skip boost tick if currently inside active crumble cone (already boosted above)
+        let inCone = false;
+        if (canCrumble) {
+          const r = Math.floor(idx / cols);
+          const c = idx - r * cols;
+          const dx = c * step + boxSize * 0.5 - px;
+          const dy = r * step + boxSize * 0.5 - py;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < crumbleRadiusSq) {
+            const proximity = 1 - Math.sqrt(distSq) / crumbleRadius;
+            inCone = proximity * 1.15 - seed * 0.24 > 0.08;
+          }
+        }
+
+        if (!inCone) {
+          if (cellWait[idx] > 0) {
+            cellWait[idx] = Math.max(0, cellWait[idx] - dt);
+          } else if (cellFall[idx] > 0) {
+            cellFall[idx] = Math.max(0, cellFall[idx] - (1.28 + seed * 0.62) * dt);
+            cellVel[idx] *= velDecay;
+          }
+        }
+
+        const nextFall = cellFall[idx];
+        const nextByte = Math.round(nextFall * 255);
+        if (fallTexBytes[idx] !== nextByte) {
+          fallTexBytes[idx] = nextByte;
+          fallTexDirty = true;
+        }
+
+        if (nextFall <= 0 && cellWait[idx] <= 0) {
+          cellFall[idx] = 0;
+          cellVel[idx] = 0;
+          cellWait[idx] = 0;
+          fallTexBytes[idx] = 0;
+          cellActiveFlag[idx] = 0;
+          activeCells[i] = activeCells[activeCells.length - 1];
+          activeCells.pop();
+          fallTexDirty = true;
+        }
+      }
+    };
+
+    const drawCanvas2DFallback = (px: number, py: number, hasPointer: boolean, phaseShift: number) => {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, fbWidth, fbHeight);
+      bucketCounts.fill(0);
+      const pxDev = px * currentDpr;
+      const pyDev = py * currentDpr;
+      const spotDev = spotlightRadius * currentDpr;
+      const spotDevSq = spotDev * spotDev;
 
       for (let r = 0; r < rows; r++) {
         const edgeFade = rowEdgeFade[r];
         if (edgeFade === 0) continue;
 
-        const y = r * step;
-        const dy = y + boxSize * 0.5 - py;
+        const y = r * stepDev;
+        const dy = y + boxDev * 0.5 - pyDev;
         const dySq = dy * dy;
-        const rowCheckSpot = hasPointer && dySq < spotlightRadiusSq;
-        const rowCheckCrumble = canCrumble && dySq < crumbleRadiusSq;
+        const rowCheckSpot = hasPointer && dySq < spotDevSq;
         const diagRow = rowDiag[r];
         const rowBase = r * cols;
 
         for (let c = 0; c < cols; c++) {
-          const x = c * step;
           const idx = rowBase + c;
-          const seed = cellSeed[idx];
+          const fall = cellFall[idx];
+          if (fall >= 0.985) continue;
+
+          const x = c * stepDev;
           const diag = colDiag[c] + diagRow;
           const wave = Math.pow(0.5 + 0.5 * Math.sin(diag * 6.4 - phaseShift), 2.2);
 
           let pointerGlow = 0;
-          let inCrumbleZone = false;
-
           if (rowCheckSpot) {
-            const dx = x + boxSize * 0.5 - px;
+            const dx = x + boxDev * 0.5 - pxDev;
             const distSq = dx * dx + dySq;
-            if (distSq < spotlightRadiusSq) {
-              const dist = Math.sqrt(distSq);
-              pointerGlow = (1 - dist / spotlightRadius) * p.intensity;
-
-              if (rowCheckCrumble && distSq < crumbleRadiusSq) {
-                const proximity = 1 - dist / crumbleRadius;
-                if (proximity * 1.15 - seed * 0.24 > 0.08) {
-                  inCrumbleZone = true;
-                  cellVel[idx] = Math.min(4.6, cellVel[idx] + (6.8 + proximity * 9.2) * dt);
-                  cellFall[idx] = Math.min(1, cellFall[idx] + cellVel[idx] * dt);
-                  cellWait[idx] = 0.24 + seed * 0.36;
-                }
-              }
+            if (distSq < spotDevSq) {
+              pointerGlow = (1 - Math.sqrt(distSq) / spotDev) * pointerRef.current.intensity;
             }
           }
-
-          if (!inCrumbleZone) {
-            if (cellWait[idx] > 0) {
-              cellWait[idx] = Math.max(0, cellWait[idx] - dt);
-            } else if (cellFall[idx] > 0) {
-              cellFall[idx] = Math.max(0, cellFall[idx] - (1.28 + seed * 0.62) * dt);
-              cellVel[idx] *= velDecay;
-            }
-          }
-
-          const fall = cellFall[idx];
-          if (fall >= 0.985) continue;
 
           let drawX = x;
           let drawY = y;
-          let drawSize = boxSize;
+          let drawSize = boxDev;
           let fractureEdgeBoost = 0;
           let fallAlphaFactor = 1;
 
           if (fall > 0.002) {
+            const seed = cellSeed[idx];
             const easeFall = fall * fall;
-            const dropY = easeFall * (34 + seed * 22);
-            const driftX = easeFall * (seed - 0.5) * 16;
+            const dropY = easeFall * (34 + seed * 22) * currentDpr;
+            const driftX = easeFall * (seed - 0.5) * 16 * currentDpr;
             const scale = Math.max(0.15, 1 - fall * 0.85);
-            drawSize = Math.max(1, Math.round(boxSize * scale));
-            const halfOffset = (boxSize - drawSize) * 0.5;
+            drawSize = Math.max(1, Math.round(boxDev * scale));
+            const halfOffset = (boxDev - drawSize) * 0.5;
             drawX = Math.round(x + driftX + halfOffset);
             drawY = Math.round(y + dropY + halfOffset);
-            // Highlight squares right at the crumbling rim before fading away
             fractureEdgeBoost = fall < 0.45 ? (1 - fall / 0.45) * 0.075 : 0;
             fallAlphaFactor = 1 - fall;
           }
@@ -319,8 +620,68 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
       }
     };
 
+    const drawFrame = (dt: number) => {
+      if (width <= 0 || height <= 0 || isContextLost) return;
+
+      const posDamp = 1 - Math.exp(-20 * dt);
+      const fadeDamp = 1 - Math.exp(-8.5 * dt);
+      const p = pointerRef.current;
+      p.x += (p.targetX - p.x) * posDamp;
+      p.y += (p.targetY - p.y) * posDamp;
+      p.intensity += (p.targetIntensity - p.intensity) * fadeDamp;
+
+      const hasPointer = p.intensity > 0.005 && !reducedMotion;
+      const canCrumble = p.targetIntensity > 0.5 && p.intensity > 0.12 && !reducedMotion;
+      const px = p.x * width;
+      const py = p.y * height;
+
+      if (canCrumble || activeCells.length > 0) {
+        stepSparseCrumble(dt, px, py, canCrumble);
+      }
+
+      if (gl && program && vao && fallTex) {
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.useProgram(program);
+        gl.bindVertexArray(vao);
+
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, fallTex);
+        if (fallTexDirty) {
+          gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+          gl.texSubImage2D(
+            gl.TEXTURE_2D,
+            0,
+            0,
+            0,
+            cols,
+            rows,
+            gl.RED,
+            gl.UNSIGNED_BYTE,
+            fallTexBytes
+          );
+          fallTexDirty = false;
+        }
+
+        gl.uniform2f(uViewportPxLoc, fbWidth, fbHeight);
+        gl.uniform2f(uGridLoc, cols, rows);
+        gl.uniform1f(uStepLoc, stepDev);
+        gl.uniform1f(uBoxSizeLoc, boxDev);
+        gl.uniform1f(uDprLoc, currentDpr);
+        gl.uniform1f(uPhaseLoc, elapsed * 0.95);
+        gl.uniform2f(uPointerPxLoc, px * currentDpr, py * currentDpr);
+        gl.uniform1f(uPointerIntLoc, hasPointer ? p.intensity : 0);
+        gl.uniform1f(uSpotRadiusLoc, spotlightRadius * currentDpr);
+        gl.uniform1i(uFallTexLoc, 0);
+
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, cols * rows);
+        gl.bindVertexArray(null);
+      } else {
+        drawCanvas2DFallback(px, py, hasPointer, elapsed * 0.95);
+      }
+    };
+
     const tickLoop = (now: number) => {
-      if (!isVisible || isDocHidden || reducedMotion) {
+      if (!isVisible || isDocHidden || reducedMotion || isContextLost) {
         rafId = null;
         return;
       }
@@ -332,7 +693,7 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
     };
 
     const syncLoop = () => {
-      const shouldRun = isVisible && !isDocHidden && !reducedMotion;
+      const shouldRun = isVisible && !isDocHidden && !reducedMotion && !isContextLost;
       if (shouldRun && rafId === null) {
         lastTime = performance.now();
         rafId = requestAnimationFrame(tickLoop);
@@ -357,10 +718,13 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
         isVisible = !!entry?.isIntersecting;
         syncLoop();
       },
-      { threshold: 0.02 }
+      { rootMargin: '220px 0px', threshold: 0.01 }
     );
     intersectionObserver.observe(section);
 
+    const onScroll = () => {
+      cachedRectRef.current.dirty = true;
+    };
     const onVisibility = () => {
       isDocHidden = document.hidden;
       syncLoop();
@@ -370,26 +734,56 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
       drawFrame(0.016);
       syncLoop();
     };
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      isContextLost = true;
+      syncLoop();
+    };
+    const onContextRestored = () => {
+      isContextLost = false;
+      resize();
+      syncLoop();
+    };
 
+    window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
     prefersReducedQuery.addEventListener('change', onReducedChange);
+    canvas.addEventListener('webglcontextlost', onContextLost, false);
+    canvas.addEventListener('webglcontextrestored', onContextRestored, false);
 
     return () => {
       if (rafId !== null) cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
+      window.removeEventListener('scroll', onScroll);
       document.removeEventListener('visibilitychange', onVisibility);
       prefersReducedQuery.removeEventListener('change', onReducedChange);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
+      if (gl) {
+        if (vao) gl.deleteVertexArray(vao);
+        if (vbo) gl.deleteBuffer(vbo);
+        if (fallTex) gl.deleteTexture(fallTex);
+        if (program) gl.deleteProgram(program);
+      }
     };
   }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return;
-    pointerRef.current.targetX = (e.clientX - rect.left) / rect.width;
-    pointerRef.current.targetY = (e.clientY - rect.top) / rect.height;
+    const cached = cachedRectRef.current;
+    if (cached.dirty) {
+      const rect = canvas.getBoundingClientRect();
+      cached.left = rect.left;
+      cached.top = rect.top;
+      cached.width = rect.width;
+      cached.height = rect.height;
+      cached.dirty = false;
+    }
+    if (cached.width <= 0 || cached.height <= 0) return;
+    pointerRef.current.targetX = (e.clientX - cached.left) / cached.width;
+    pointerRef.current.targetY = (e.clientY - cached.top) / cached.height;
     pointerRef.current.targetIntensity = 1;
   };
 
@@ -404,11 +798,11 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
       onPointerLeave={handlePointerLeave}
       className="relative bg-transparent overflow-hidden"
     >
-      {/* Tight Micro-Square Wave Grid Canvas */}
+      {/* Tight Micro-Square Wave Grid Canvas (1-Draw-Call WebGL2 Instanced) */}
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full pointer-events-none"
+        className="absolute inset-0 w-full h-full pointer-events-none will-change-transform"
       />
 
       {/* Diagonal Staggered Quote Stage */}
