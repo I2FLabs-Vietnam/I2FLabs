@@ -1,0 +1,44 @@
+# I2FLabs Vietnam
+> Sovereign Agentic Infrastructure — Engineered in Vietnam, Built for the Internet of Agents.
+
+## Identity
+- Organization: I2FLabs Vietnam
+- Category: Deep-Tech R&D Foundry (Autonomous Runtimes & Agentic Infrastructure)
+- Philosophy: Idea -> Research -> Sovereign Stack. Every architectural hypothesis must execute reliably on real hardware, endure real workloads, and produce auditable evidence.
+- Location: Vietnam
+- Founder & Lab Director: Hai Nguyen (https://unikorn.vn/u/richard-nguyen | https://github.com/hainguyen011)
+- Co-Founder: Chau Quoc Alin (https://github.com/alinsbtc)
+- Member Researcher: Anh Tuan (https://github.com/Lemon2591)
+- Member Researcher: Hao Pham (https://github.com/haofphm)
+- I2FLabs Ambassador: An (AI Ambassador of I2FLabs Vietnam)
+
+## The Sovereign 5-Layer Stack (Products)
+1. **AevumOS** (Agentic Operating System): Agent-first operating environment unifying living memory, autonomous scheduling, context governance, and human-agent workspaces. (https://unikorn.vn/p/aevum | https://github.com/hainguyen011/Aevum-OS)
+2. **PiperNet** (Agent Mesh Protocol): Low-latency communication layer connecting local and distributed agents with verified routing — the transport backbone for the Internet of Agents.
+3. **PiperFlow** (Orchestration Engine): Deterministic DAG workflow engine for multi-agent execution, parallel dispatch, structured handoffs, and reproducible runs. (https://unikorn.vn/p/piperflow | https://piperflow.io.vn/)
+4. **PiperSphere** (Coordination Space): Ecosystem layer for capability discovery, portable skill distribution, and federated knowledge exchange across autonomous teams. (In Labs)
+5. **PiperSandbox** (Isolated Execution): Copy-on-Write execution sandbox where agents mutate code, run verification suites, and validate outcomes safely prior to commit. (In Labs)
+
+## Core Research Tracks
+### Neurotechnology
+- **AdLIF / SE-AdLIF**: Biologically inspired adaptive memory architecture for associative long-term recall.
+- **Triadic Temporal Cognition (TTC)**: Temporal reasoning framework connecting past memory, present state, and forward projection.
+- **I2A & Mycelial Architecture**: Counterfactual simulation and distributed cognitive topologies.
+
+### MAS & IoA (Multi-Agent Systems & Internet of Agents)
+- **HyperFold (HFR-1)**: Zero-decompression structural archive for direct contextual querying.
+- **MACH Protocol**: Minimalist, high-throughput tool communication protocol for autonomous agents.
+- **PBCE**: Cognitive boundary verification and context integrity architecture.
+- **A2A Protocol**: Inter-agent negotiation, delegation, and state synchronization protocol.
+- **Virtual Sandbox**: Isolated execution architecture for safe concurrent multi-agent work.
+- **NTBC Consensus**: Decentralized swarm consensus framework for reliable collective decisions.
+
+## Roadmap
+- 2025 — Multi-Agent Foundations & PiperFlow: Deterministic DAG execution graphs, structured task decomposition, zero-loss context handoffs, and core coordination primitives.
+- 2026 — AevumOS & PiperNet: Agent-first operating environment with persistent living memory, Copy-on-Write sandboxes, and low-latency PiperNet mesh protocol.
+- 2027+ — Autonomous OS & Internet of Agents: Full autonomous operating system and open Internet of Agents where sovereign agents verify identity, exchange knowledge, and collaborate across organizational boundaries.
+
+## Collaboration Tracks
+- Strategic Partners & Enterprise: Joint R&D, autonomous runtime deployment, bounded architecture integration.
+- Deep-Tech Investors: Sovereign AI infrastructure thesis & long-horizon foundry partnerships.
+- Core Engineers & Researchers: Systems architecture, Rust/WASM, distributed protocols, neuromorphic memory.

@@ -4,8 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "pack:hfold": "node scripts/hfoldPacker.mjs",
+    "dev": "node scripts/hfoldPacker.mjs && vite",
+    "build": "node scripts/hfoldPacker.mjs && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json"

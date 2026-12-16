@@ -1,324 +1,273 @@
 {
   "lang": {
-    "vi": "Tiếng Việt",
-    "en": "English",
-    "switch": "Ngôn ngữ"
+    "vi": "VI",
+    "en": "EN",
+    "switch": "Đổi ngôn ngữ"
   },
   "nav": {
-    "brand": "I2FLABS",
-    "country": "VIỆT NAM",
-    "letsTalk": "Liên hệ"
+    "brand": "I2FLabs Vietnam",
+    "whoWeAre": "Chúng tôi",
+    "mission": "Mục tiêu",
+    "products": "Sản phẩm",
+    "algorithms": "Nghiên cứu",
+    "roadmap": "Lộ trình",
+    "contact": "Liên hệ",
+    "agentMode": "llms.txt"
   },
   "hero": {
-    "conversational": {
-      "subIntro": "Dạ chào Anh! Em là An, trợ lý AI kiêm bản sao tâm hồn tại I2F Labs.",
-      "initial": "Dạ, hôm nay Anh muốn cùng em khám phá hay triển khai điều gì nào?",
-      "copied": "Đã sao chép liên kết!",
-      "options": {
-        "startProject": "Bắt đầu dự án",
-        "joinTeam": "Gia nhập đội ngũ",
-        "exploreResearch": "Khám phá nghiên cứu",
-        "chatAn": "Trò chuyện cùng An",
-        "copyEmail": "Kết nối qua Unikorn"
-      },
-      "responses": {
-        "startProject": "Tuyệt vời quá ạ! Dù là hệ thống multi-agent, kiến trúc hệ điều hành hay hạ tầng phân tán, I2F Labs đều sẵn sàng đồng hành cùng Anh.",
-        "joinTeam": "Lab luôn tìm kiếm các nhà nghiên cứu tài năng, kỹ sư hệ thống và những bộ óc tiên phong. Cùng nhau kiến tạo tương lai nhé Anh!",
-        "exploreResearch": "Chúng em tập trung vào Neuro-symbolic AI, đồ thị bộ nhớ phi tập trung và giao thức P2P tốc độ cao của tương lai.",
-        "chatAn": "Dạ em đây nè! Anh cần em giải đáp kiến trúc, hỗ trợ ý tưởng hay đồng hành cùng Anh điều gì cứ bảo em nha!",
-        "copyEmail": "Kết nối trực tiếp với Founder tại https://unikorn.vn/u/richard-nguyen"
-      }
-    },
-    "tagline": "I2FLabs Việt Nam là một lab nghiên cứu năng động, đẩy giới hạn trí tuệ nhân tạo và kiến tạo các giải pháp tự động hóa thế hệ tiếp theo.",
-    "oneLinerBadge": "ĐỊNH VỊ // CREW",
-    "oneLiner": "Nghiên cứu không dừng ở slide — Crew chúng tôi ship nó thành hạ tầng chạy thật.",
-    "scrollHint": "Cuộn để khám phá",
-    "intro": {
-      "label": "I2F Labs Việt Nam",
-      "tagline": "Đội ngũ nghiên cứu Agentic và trí tuệ tự hành thế hệ mới.",
-      "desc": "Xây dựng agentic frameworks, OS kernel phi tập trung và hạ tầng AI hướng con người — được ship thành hệ thống chạy thật, kiểm chứng được."
-    }
+    "eyebrow": "I2FLabs Vietnam · Phòng Nghiên cứu Hệ thống",
+    "headline": "Nghiên cứu nền tảng khoa học cho trí tuệ tự hành.",
+    "subheadline": "I2FLabs Vietnam là phòng nghiên cứu độc lập tập trung vào kiến trúc hệ thống tự hành, thuật toán lõi (AdLIF, HyperFold, MACH) và khoa học kỹ nghệ có kiểm chứng. Từ Việt Nam, chúng tôi theo đuổi những bài toán nền tảng định hình thế hệ hạ tầng tính toán tiếp theo.",
+    "primaryCta": "Khám phá nghiên cứu",
+    "secondaryCta": "Hệ sinh thái sản phẩm"
   },
-  "brand": {
-    "line1": "Chúng tôi không dự đoán tương lai.",
-    "line2": "Chúng tôi tự động hóa nó.",
-    "line3Prefix": "Khởi tạo ",
-    "line3Brand": "I2FLabs Việt Nam",
-    "line3Suffix": " — biến nghiên cứu thành hạ tầng thông minh."
+  "whoWeAre": {
+    "label": "Chúng tôi là ai",
+    "title": "Những kỹ sư xây dựng nền móng để AI làm việc như một đồng đội đáng tin cậy.",
+    "paragraphs": [
+      "I2FLabs Vietnam bắt đầu từ một trăn trở đơn giản: AI không nên chỉ là khung chat hỏi-đáp rời rạc. Để thực sự gánh vác công việc dài hạn, AI cần nhớ được bối cảnh dự án, có không gian thử nghiệm an toàn và biết phối hợp nhịp nhàng với con người.",
+      "Chúng tôi không viết lý thuyết trên giấy. Mọi nghiên cứu đều được hiện thực hóa thành phần mềm chạy thật trên máy thật, nhanh, minh bạch và luôn nằm trong tầm kiểm soát của bạn."
+    ],
+    "facts": [
+      {
+        "label": "Đặt trụ sở tại",
+        "value": "Việt Nam"
+      },
+      {
+        "label": "Trọng tâm",
+        "value": "Hệ điều hành cho AI, giao thức kết nối và môi trường chạy thử"
+      },
+      {
+        "label": "Cách làm việc",
+        "value": "Nghiên cứu đi liền sản phẩm, ưu tiên chạy cục bộ và kiểm chứng rõ ràng"
+      }
+    ],
+    "teamLabel": "Đội ngũ sáng lập & kỹ thuật"
+  },
+  "mission": {
+    "label": "Mục tiêu",
+    "title": "Đưa nghiên cứu AI ra khỏi phòng thí nghiệm để vận hành mỗi ngày.",
+    "lead": "Mọi sản phẩm của I2FLabs đều xoay quanh ba nguyên tắc cốt lõi để bạn luôn làm chủ công nghệ.",
+    "pillars": [
+      {
+        "title": "Nghiên cứu đi liền sản phẩm",
+        "description": "Chuyển hóa các bài toán bộ nhớ và điều phối đa AI thành công cụ chạy ổn định, phản hồi tức thì."
+      },
+      {
+        "title": "An toàn trước khi áp dụng",
+        "description": "Mọi thao tác của AI đều được chạy thử trong vùng cô lập, cho phép xem trước, kiểm tra và hoàn tác bất cứ lúc nào."
+      },
+      {
+        "title": "Làm chủ hạ tầng của riêng bạn",
+        "description": "Kiến trúc mở, ưu tiên chạy cục bộ để kỹ sư và doanh nghiệp không bị khóa chặt vào bất kỳ hộp đen nào."
+      }
+    ]
+  },
+  "products": {
+    "label": "Các sản phẩm",
+    "title": "Một hệ sinh thái liền mạch, giải quyết từng lớp bài toán.",
+    "subtitle": "Năm dự án cốt lõi được thiết kế để hoạt động ăn ý cùng nhau, từ không gian làm việc trung tâm đến kết nối mạng và vùng chạy thử.",
+    "visitLink": "Tìm hiểu thêm",
+    "activeLabel": "Đang vận hành",
+    "inLabsLabel": "Nghiên cứu nội bộ",
+    "items": [
+      {
+        "id": "aevumos",
+        "name": "AevumOS",
+        "role": "Không gian làm việc trung tâm",
+        "status": "ACTIVE",
+        "summary": "Nơi con người và nhiều trợ lý AI cùng làm việc trên một dự án, giữ trọn bộ nhớ dài hạn và kiểm soát từng bước thực thi.",
+        "detail": "Giúp đội ngũ duy trì mạch tri thức xuyên suốt từ ý tưởng đến mã nguồn mà không phải lặp lại ngữ cảnh mỗi ngày.",
+        "url": "https://unikorn.vn/p/aevum-os",
+        "repoUrl": ""
+      },
+      {
+        "id": "pipernet",
+        "name": "PiperNet",
+        "role": "Giao thức kết nối",
+        "status": "ACTIVE",
+        "summary": "Giúp các hệ thống AI nhận diện danh tính và trao đổi dữ liệu với nhau nhanh, an toàn từ máy cá nhân đến mạng phân tán.",
+        "detail": "Tạo nền tảng truyền tin tin cậy để nhiều nhóm AI phối hợp liền mạch xuyên qua ranh giới thiết bị và tổ chức.",
+        "url": "",
+        "repoUrl": ""
+      },
+      {
+        "id": "piperflow",
+        "name": "PiperFlow",
+        "role": "Điều phối quy trình",
+        "status": "ACTIVE",
+        "summary": "Biến chuỗi công việc phức tạp thành quy trình tự động rõ ràng, nơi nhiều AI phối hợp song song không đứt mạch.",
+        "detail": "Giúp đội ngũ vận hành dễ dàng theo dõi, kiểm tra và tái lập các luồng công việc nhiều bước một cách minh bạch.",
+        "url": "https://unikorn.vn/p/piperflow",
+        "repoUrl": "https://piperflow.io.vn/"
+      },
+      {
+        "id": "pipersphere",
+        "name": "PiperSphere",
+        "role": "Thư viện kỹ năng",
+        "status": "IN_LABS",
+        "summary": "Nơi đóng gói và chia sẻ những quy trình làm việc chuẩn để AI học nhanh thay vì phải hướng dẫn lại từ đầu.",
+        "detail": "Giúp kinh nghiệm thực chiến của kỹ sư trở thành tài sản dùng chung cho toàn bộ đội ngũ AI.",
+        "url": "",
+        "repoUrl": ""
+      },
+      {
+        "id": "pipersandbox",
+        "name": "PiperSandbox",
+        "role": "Môi trường chạy thử an toàn",
+        "status": "IN_LABS",
+        "summary": "Cho phép AI viết mã, tự chạy kiểm thử và xác minh kết quả trong vùng cô lập trước khi chạm vào hệ thống thật.",
+        "detail": "Loại bỏ nỗi lo tác dụng phụ ngoài ý muốn khi đưa AI vào quy trình kỹ thuật chuyên nghiệp.",
+        "url": "",
+        "repoUrl": ""
+      }
+    ]
+  },
+  "algorithms": {
+    "label": "Nghiên cứu từ lab",
+    "title": "Hai hướng nghiên cứu lõi: Neurotechnology và MAS & IoA.",
+    "subtitle": "Chúng tôi theo đuổi đồng thời các mô hình nhận thức lấy cảm hứng từ thần kinh học và hạ tầng đa tác tử cùng Internet of Agents hiệu năng cao.",
+    "groups": [
+      {
+        "id": "neurotech",
+        "title": "Neurotechnology",
+        "subtitle": "Kiến trúc nhận thức, động lực học nơ-ron xung và nhận thức phân tán.",
+        "items": [
+          {
+            "name": "AdLIF / SE-AdLIF",
+            "kind": "Động lực học nơ-ron xung thích ứng",
+            "description": "Mô hình bộ nhớ lấy cảm hứng từ sinh học thần kinh, cho phép hệ thống ghi nhớ dài hạn, tự liên tưởng và truy hồi ngữ cảnh chính xác ở độ trễ cực thấp.",
+            "application": "Nền tảng bộ nhớ sống của I2F Labs"
+          },
+          {
+            "name": "Triadic Temporal Cognition (TTC)",
+            "kind": "Nhận thức thời gian ba chiều",
+            "description": "Khung nhận thức kết nối quá khứ, hiện tại và dự phóng tương lai, giúp hệ thống duy trì dòng suy luận nhất quán xuyên suốt các chuỗi công việc dài hạn.",
+            "application": "Nghiên cứu nhận thức dài hạn"
+          },
+          {
+            "name": "I2A & Mycelial Architecture",
+            "kind": "Tưởng tượng phản thực & Mạng phân tán",
+            "description": "Hướng nghiên cứu giúp hệ thống tự mô phỏng hệ quả trước khi hành động, kết hợp cấu trúc nhận thức phân tán để nâng cao khả năng suy luận và thích nghi.",
+            "application": "Nghiên cứu kiến trúc nhận thức"
+          }
+        ]
+      },
+      {
+        "id": "mas-ioa",
+        "title": "MAS & IoA",
+        "subtitle": "Multi-Agent Systems & Internet of Agents: giao thức, cô lập thực thi và đồng thuận bầy đàn.",
+        "items": [
+          {
+            "name": "HyperFold (HFR-1)",
+            "kind": "Lưu trữ cấu trúc không giải nén",
+            "description": "Kiến trúc lưu trữ thế hệ mới cho phép tìm kiếm, đối chiếu và truy vấn trực tiếp trên dữ liệu và mã nguồn lớn mà không cần giải nén toàn bộ kho.",
+            "application": "Nghiên cứu hạ tầng ngữ cảnh"
+          },
+          {
+            "name": "MACH Protocol",
+            "kind": "Giao thức kết nối công cụ hiệu năng cao",
+            "description": "Giao thức truyền thông tối giản, tốc độ cao được thiết kế riêng cho kỷ nguyên tác tử, rút gọn đáng kể độ trễ và băng thông khi khám phá và gọi công cụ.",
+            "application": "Nghiên cứu giao thức thực thi"
+          },
+          {
+            "name": "PBCE",
+            "kind": "Bảo vệ biên nhận thức",
+            "description": "Khung kiến trúc bảo vệ và xác thực biên nhận thức, đảm bảo tính toàn vẹn dữ liệu và kiểm soát ngữ cảnh tin cậy khi các hệ thống tự hành tương tác.",
+            "application": "Nghiên cứu an toàn hệ thống"
+          },
+          {
+            "name": "A2A Protocol",
+            "kind": "Giao thức giao tiếp liên tác tử",
+            "description": "Chuẩn giao tiếp giúp các hệ thống AI tự trị đàm phán, phân công nhiệm vụ và đồng bộ trạng thái mạch lạc mà không gây xung đột hay bế tắc.",
+            "application": "Nghiên cứu mạng lưới PiperNet"
+          },
+          {
+            "name": "Virtual Sandbox",
+            "kind": "Cô lập thực thi đa tác tử",
+            "description": "Kiến trúc phân tách không gian làm việc giúp nhiều tác tử có thể thử nghiệm, kiểm tra và xác minh thay đổi song song mà không ảnh hưởng hệ thống chính.",
+            "application": "Nghiên cứu thực thi an toàn"
+          },
+          {
+            "name": "NTBC Consensus",
+            "kind": "Đồng thuận bầy đàn phân tán",
+            "description": "Mô hình đồng thuận cho phép nhiều tác tử có góc nhìn khác nhau tự đánh giá bằng chứng và hội tụ về quyết định tin cậy mà không cần điều phối trung tâm.",
+            "application": "Nghiên cứu thẩm định & đồng thuận"
+          }
+        ]
+      }
+    ]
+  },
+  "roadmap": {
+    "label": "Lộ trình",
+    "title": "Đi từng bước chắc chắn từ nền móng đến hệ sinh thái mở.",
+    "milestones": [
+      {
+        "year": "2025",
+        "status": "Đã hoàn thành",
+        "title": "Nền móng phối hợp đa AI và PiperFlow",
+        "description": "Giải quyết bài toán nhiều AI làm việc song song mà không làm rơi ngữ cảnh giữa chừng."
+      },
+      {
+        "year": "2026",
+        "status": "Đang triển khai",
+        "title": "Hệ điều hành AevumOS & mạng PiperNet",
+        "description": "Hợp nhất bộ nhớ dài hạn, môi trường chạy thử an toàn và kết nối độ trễ thấp."
+      },
+      {
+        "year": "2027+",
+        "status": "Tầm nhìn",
+        "title": "Hệ sinh thái AI liên kết mở",
+        "description": "Nơi các hệ thống AI giữa nhiều tổ chức có thể xác thực tin cậy và cộng tác minh bạch."
+      }
+    ]
   },
   "partners": {
-    "badge": "Đối tác // Đồng hành",
-    "titleLine1": "Mạng lưới",
-    "titleLine2": "hợp tác.",
-    "intro": "Các đội ngũ và tổ chức đồng hành cùng lab trong tự động hóa, AI và triển khai thật trên hệ thống.",
-    "sub": "Cùng mở rộng biên giới tự động hóa & AI"
+    "label": "Đồng hành cùng"
   },
-  "story": {
-    "sectionHeading": "Câu chuyện I2FLabs",
-    "chapters": {
-      "01": {
-        "title": "Gốc rễ",
-        "headline": "Việt Nam",
-        "lead": "I2FLabs bắt đầu như một lab nghiên cứu trong nước — nơi thử nghiệm mô hình, pipeline và tư duy AI-First trước khi đưa ra thực địa.",
-        "sub": "A research lab rooted in Vietnam — where models, pipelines, and AI-first thinking are proven before they ship."
-      },
-      "02": {
-        "title": "DNA lab",
-        "headline": "Nghiên cứu trước, vận hành sau",
-        "lead": "Chúng tôi ưu tiên bằng chứng: benchmark, tái lập được, và khả năng mở rộng — không chỉ slide hay demo một lần.",
-        "sub": "Evidence over hype: reproducible benchmarks, operable systems, and paths to scale — not one-off demos."
-      },
-      "03": {
-        "title": "Cách làm",
-        "headline": "Tự động hóa có chủ đích",
-        "lead": "Agent, dữ liệu và giám sát được thiết kế cùng nhau: giảm thao tác tay, tăng độ tin cậy và khả năng kiểm toán.",
-        "sub": "Agents, data, and observability designed together — less manual glue, more reliability and auditability."
-      },
-      "04": {
-        "title": "Cùng đi",
-        "headline": "Đối tác & hệ sinh thái",
-        "lead": "Lab mở cho hợp tác: đồng nghiên cứu, prototype nhanh, và triển khai có giới hạn rõ — phù hợp doanh nghiệp và đội kỹ thuật.",
-        "sub": "Open to partners: joint research, rapid prototypes, and scoped delivery — for teams that want to build, not just browse."
-      }
-    },
-    "railMeta": "I2FLABS VIỆT NAM — STORY_MODE // HORIZONTAL_SCROLL",
-    "narrative": "Câu chuyện",
-    "chapterReadout": "CH."
-  },
-  "research": {
-    "badge": "Tầm nhìn 2026 // Deep Intelligence",
-    "titleLine1": "KIẾN TRÚC",
-    "titleLine2": "KỶ NGUYÊN ĐƠN THỂ.",
-    "body": "Chúng tôi đang xây các lớp nền tảng của trí thông minh tự chủ — nơi logic máy và tham vọng con người hòa vào một luồng vận hành tự động.",
-    "pillars": [
-      { "label": "01_TỰ CHỦ", "value": "Đàn agent tự hiệu chỉnh đa tác nhân." },
-      { "label": "02_TRỰC GIÁC", "value": "Nhận thức ngữ cảnh theo RAG." },
-      { "label": "03_CỘNG HƯỞNG", "value": "Tổng hợp cộng tác người–AI." }
-    ],
-    "footer": "[ Đang theo dõi hội tụ thần kinh ... ]"
-  },
-  "bento": {
-    "headingLine1": "Kiến trúc",
-    "headingLine2": "Topology.",
-    "cards": [
+  "cta": {
+    "label": "Hợp tác",
+    "title": "Cùng xây dựng những hệ thống đáng tin cậy.",
+    "subtitle": "Chúng tôi luôn mở cửa trao đổi với các đối tác công nghệ, nhà đầu tư dài hạn và những kỹ sư đam mê bài toán hệ thống.",
+    "tracks": [
       {
-        "title": "MODULE_01: RAG_KNOWLEDGE",
-        "description": "Động cơ truy xuất nhận thức: nối dữ liệu phi cấu trúc với trí tạo sinh."
+        "id": "partners",
+        "title": "Đối tác & Doanh nghiệp",
+        "description": "Đồng nghiên cứu và triển khai hạ tầng AI cho bài toán thực tế.",
+        "action": "Kết nối qua Unikorn",
+        "href": "https://unikorn.vn/u/richard-nguyen"
       },
       {
-        "title": "MODULE_02: MULTI_AGENT",
-        "description": "Điều phối swarm: các thực thể tự chủ thực thi quy trình song song phức tạp."
+        "id": "investors",
+        "title": "Đầu tư & Đồng hành dài hạn",
+        "description": "Trao đổi trực tiếp với đội ngũ sáng lập về tầm nhìn và lộ trình.",
+        "action": "Gửi email",
+        "href": "mailto:hainguyen0112358@gmail.com?subject=I2FLabs%20Vietnam%20Trao%20đổi%20hợp%20tác"
       },
       {
-        "title": "MODULE_03: VISION_MATRIX",
-        "description": "Hệ thống thị giác: giải mã ngữ nghĩa từng pixel."
-      },
-      {
-        "title": "MODULE_04: LLM_TUNING",
-        "description": "Tối ưu đường thần kinh: tùy chỉnh mô hình theo miền ứng dụng."
-      },
-      {
-        "title": "SYS.PIPERFLOW",
-        "description": "Nền tảng kiến trúc trí thông minh tổng thể."
+        "id": "engineers",
+        "title": "Kỹ sư & Nhà nghiên cứu",
+        "description": "Cùng nghiên cứu hệ thống tự hành và phát triển các dự án lõi tại phòng lab.",
+        "action": "Liên hệ ứng tuyển",
+        "href": "mailto:hainguyen0112358@gmail.com?subject=I2FLabs%20Vietnam%20Research%20and%20Engineering"
       }
     ]
   },
-  "process": {
-    "badge": "Vận hành // Chuỗi giao hàng",
-    "titleLine1": "Từ",
-    "titleLine2": "giả thuyết → hiện trường.",
-    "intro": "Một pipeline rõ ràng để giảm rủi ro khi triển khai AI: làm rõ bài toán, chứng minh bằng prototype, tích hợp an toàn vào hệ thống, rồi giám sát liên tục sau go-live.",
-    "steps": [
-      {
-        "id": "01",
-        "title": "Khung bài toán",
-        "body": "Đồng bộ mục tiêu kinh doanh, dữ liệu khả dụng, ràng buộc tuân thủ và tiêu chí thành công đo được."
-      },
-      {
-        "id": "02",
-        "title": "Prototype có chứng cứ",
-        "body": "Thử nghiệm nhanh trên tập dữ liệu thật, benchmark có thể tái lập, và ranh giới từ chối rõ ràng trước khi mở rộng."
-      },
-      {
-        "id": "03",
-        "title": "Tích hợp & an toàn",
-        "body": "Nối pipeline vào quy trình hiện có: API, IAM, logging, fallback thủ công và kịch bản khi mô hình lệch pha."
-      },
-      {
-        "id": "04",
-        "title": "Quan sát & tối ưu",
-        "body": "Theo dõi chất lượng đầu ra, độ trễ, chi phí và trải nghiệm người dùng; hiệu chỉnh theo chu kỳ ngắn, có kiểm toán."
-      }
-    ]
+  "agentMode": {
+    "title": "Bản tóm tắt dành cho AI & Kỹ sư",
+    "subtitle": "Nội dung chuẩn hóa từ /llms.txt để đọc nhanh hoặc nạp trực tiếp vào ngữ cảnh làm việc.",
+    "copyBtn": "Sao chép",
+    "copiedBtn": "Đã sao chép",
+    "openRawBtn": "Mở tệp gốc",
+    "closeLabel": "Đóng"
   },
-  "openLabs": {
-    "badge": "Mã nguồn // Cộng đồng",
-    "titleLine1": "Innovation",
-    "titleLine2": "Labs.",
-    "intro": "Chúng tôi hướng đến hạ tầng, AI infastructure và công cụ mở. Chúng tôi tin vào sức mạnh của cộng đồng và sự minh bạch để thúc đẩy đổi mới nhanh hơn — chia sẻ template, module và bài viết kỹ thuật từ nghiên cứu của chúng tôi.",
-    "viewRepo": "GitHub",
-    "metaStars": "Sao",
-    "metaForks": "Fork"
-  },
-  "metrics": {
-    "badge": "Số liệu // Hoạt động lab",
-    "titleLine1": "Tín hiệu",
-    "titleLine2": "vận hành.",
-    "intro": "Tóm tắt nhịp R&D, tích hợp và mức độ mở của lab — trình bày dưới dạng biểu đồ tối giản để dễ quét nhanh.",
-    "disclaimer": "Minh họa quy mô nội bộ — cập nhật số liệu thật trong bản dịch khi cần.",
-    "items": [
-      {
-        "label": "Vòng prototype / năm",
-        "value": "24+",
-        "caption": "Chu kỳ thử nghiệm có benchmark và biên bản kết quả.",
-        "chartType": "bars",
-        "chartData": [32, 44, 38, 58, 52, 71, 64, 86]
-      },
-      {
-        "label": "Luồng production",
-        "value": "18",
-        "caption": "Pipeline AI/agent đã gắn vào hệ thống vận hành thật.",
-        "chartType": "line",
-        "chartData": [4, 6, 7, 9, 11, 13, 15, 18]
-      },
-      {
-        "label": "Bản phát hành mở",
-        "value": "12",
-        "caption": "Repo, module hoặc bộ mẫu công khai trên GitHub.",
-        "chartType": "bars",
-        "chartData": [12, 18, 15, 22, 19, 25, 21, 28]
-      },
-      {
-        "label": "Độ bao phủ quan sát",
-        "value": "72%",
-        "caption": "Tỷ lệ luồng có logging, cảnh báo hoặc đánh giá định kỳ.",
-        "chartType": "radial",
-        "chartData": [72]
-      }
-    ]
-  },
-  "careers": {
-    "badge": "Tuyển dụng // Mở rộng lab",
-    "titleLine1": "Gia nhập",
-    "titleLine2": "đội ngũ.",
-    "intro": "Chúng tôi tìm người muốn đẩy biên giới AI-First và tự động hóa — làm việc gần với nghiên cứu, nhưng luôn hướng tới hệ thống chạy được thật.",
-    "cta": "Ứng tuyển / Liên hệ",
-    "roles": [
-      {
-        "title": "Kỹ sư ML / Agent systems",
-        "type": "Full-time",
-        "location": "Việt Nam (linh hoạt)",
-        "summary": "Thiết kế và triển khai pipeline LLM, RAG và điều phối đa agent; ưu tiên kinh nghiệm đo lường chất lượng và vận hành an toàn.",
-        "tags": ["Python", "PyTorch / vLLM", "RAG", "Evals"]
-      },
-      {
-        "title": "Full-stack / Platform",
-        "type": "Full-time",
-        "location": "Hybrid",
-        "summary": "Xây lớp sản phẩm quanh API, dashboard và triển khai: TypeScript, hạ tầng gọn, tích hợp CI/CD và observability.",
-        "tags": ["TypeScript", "React", "API design", "K8s / Docker"]
-      },
-      {
-        "title": "Research associate (AI)",
-        "type": "Intern / Part-time",
-        "location": "Remote-first",
-        "summary": "Hỗ trợ thử nghiệm mô hình, tổng hợp tài liệu và tái lập kết quả; phù hợp sinh viên cao học hoặm mới ra trường có nền toán / CS vững.",
-        "tags": ["Experiments", "Documentation", "Reproducibility"]
-      }
-    ]
-  },
-  "faq": {
-    "badge": "FAQ // Góc nhìn lab",
-    "titleLine1": "Kỷ nguyên",
-    "titleLine2": "sáng tạo & đổi mới.",
-    "intro": "Một vài câu hỏi về bối cảnh đổi mới công nghệ và cách các lab nhỏ ở Việt Nam đang hình thành vai trò mới.",
-    "items": [
-      {
-        "q": "Vì sao các lab trẻ lại nổi lên rõ ở Việt Nam trong giai đoạn này?",
-        "a": "Nguồn nhân lực kỹ thuật dày, chi phí thử nghiệm GenAI và automation giảm, cùng nhu cầu doanh nghiệp vừa và nhỏ muốn tích hợp AI thực dụng — tạo khe cho các nhóm nhỏ làm R&D gần thị trường hơn so với mô hình outsourcing thuần túy."
-      },
-      {
-        "q": "Lab nghiên cứu khác gì so với đội outsourcing truyền thống?",
-        "a": "Outsourcing thường tối ưu theo spec và tiến độ cố định; lab thường giữ một phần agenda nội bộ (khám phá, mã mở, bài báo kỹ thuật) và chấp nhận rủi ro thử nghiệm để đổi lấy lợi thế sản phẩm hoặc IP dài hạn."
-      },
-      {
-        "q": "Lab trẻ làm sao vừa sống được vừa duy trì nghiên cứu?",
-        "a": "Nhiều lab kết hợp dự án triển khai có thù lao với các track mở (open source, template, đào tạo) để có dòng tiền và uy tín song song; ranh giới giữ 'billable' và 'exploratory' được đặt rõ từ đầu để tránh kiệt sức."
-      },
-      {
-        "q": "Kỷ nguyên GenAI thay đổi kỳ vọng đối với lab Việt Nam thế nào?",
-        "a": "Khách hàng kỳ vọng vòng lặp nhanh hơn: từ ý tưởng đến demo trong tuần, nhưng cũng nhạy hơn với rủi ro (ảo giác, rò rỉ dữ liệu). Lab phải nói được ngôn ngữ sản phẩm lẫn ngôn ngữ tuân thủ — không chỉ độ chính xác mô hình."
-      },
-      {
-        "q": "Cộng đồng open source có vai trò gì với lab nhỏ?",
-        "a": "Đó là kênh tuyển dụng, học hỏi và lan tỏa uy tín kỹ thuật với chi phí marketing thấp. Đóng góp có chọn lọc giúp lab đồng bộ với chuẩn công cụ toàn cầu thay vì xây lại mọi thứ trong im lặng."
-      },
-      {
-        "q": "Doanh nghiệp SME có nên hợp tác với lab trẻ thay vì vendor lớn?",
-        "a": "Phụ thuộc bài toán: lab trẻ thường linh hoạt và gần kỹ sư quyết định kỹ thuật, phù hợp prototype và tích hợp sâu; vendor lớn phù hợp khi cần SLA, quy mô và hợp đồng dài. Nên bắt đầu bằng phạm vi nhỏ, chỉ số rõ và quyền sở hữu dữ liệu/minh bạch."
-      }
-    ]
-  },
-  "team": {
-    "titleBefore": "Những ",
-    "titleHighlight": "bộ não",
-    "titleAfter": " sau hệ thống.",
-    "subtitle": "Một tập thể đa dạng gồm nhà nghiên cứu và kỹ sư, cùng chung đam mê tự động hóa và công nghệ tiên phong."
-  },
-  "contact": {
-    "titleBefore": "Thiết lập ",
-    "titleHighlight": "kết nối",
-    "titleAfter": ".",
-    "intro": "Sẵn sàng hợp tác dự án tiếp theo? Chúng tôi muốn lắng nghe và cùng bạn hiện thực hóa ý tưởng.",
-    "formTitle": "Gửi tin nhắn",
-    "name": "Họ tên",
-    "namePh": "Tên của bạn",
-    "email": "Email",
-    "subject": "Chủ đề",
-    "subjectPh": "Nội dung liên hệ?",
-    "message": "Nội dung",
-    "messagePh": "Mô tả dự án hoặc nhu cầu...",
-    "submit": "Gửi tin nhắn",
-    "infoTitle": "Thông tin liên hệ",
-    "location": "Địa điểm",
-    "followTitle": "Theo dõi",
-    "followBody": "Theo dõi để cập nhật dự án, nghiên cứu và góc nhìn về công nghệ mới nổi."
+  "closingQuote": {
+    "lead": "Chúng tôi đang ở năm 2035,",
+    "punch": "xin đừng hỏi tại sao.",
+    "sub": "I2F Labs Vietnam"
   },
   "footer": {
-    "columns": [
-      {
-        "title": "Sản phẩm",
-        "links": ["PiperFlow", "Knowledge Base", "AI Agents", "API Reference"]
-      },
-      {
-        "title": "Nghiên cứu",
-        "links": ["Long-context LLMs", "Multi-Agent RAG", "Computer Vision", "Ethics in AI"]
-      },
-      {
-        "title": "Lab",
-        "links": ["Về chúng tôi", "Đội ngũ", "Tuyển dụng", "Blog"]
-      },
-      {
-        "title": "Pháp lý",
-        "links": ["Chính sách bảo mật", "Điều khoản dịch vụ", "Chính sách cookie"]
-      }
-    ],
-    "copyright": "© 2026 I2FLabs Việt Nam. Mọi quyền được bảo lưu.",
-    "status": "Hệ thống hoạt động bình thường"
-  },
-  "loading": {
-    "sysInit": "/SYS_INIT",
-    "accessGranted": "TRUY CẬP ĐƯỢC CẤP",
-    "terminalTitle": "PHẢN HỒI HỆ THỐNG // NODE_SECURE",
-    "corner": "SECURE_CORE // V4.02-STABLE",
-    "logs": [
-      "> INITIALIZING_COGNITIVE_MESH...",
-      "> LOADING_NEURAL_WEIGHTS_V4.2...",
-      "> SYNCHRONIZING_VIETNAM_TACTICAL_DATA...",
-      "> SECURING_QUANTUM_HANDSHAKE...",
-      "> ESTABLISHING_LAB_CONNECTIVITY...",
-      "> DEPLOYING_AUTOMATION_STREAMS...",
-      "> SYSTEM_READINESS_CONFIRMED."
-    ]
+    "copyright": "I2FLabs Viet Nam",
+    "backToTop": "Lên đầu trang"
   }
 }

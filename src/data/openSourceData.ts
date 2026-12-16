@@ -85,7 +85,7 @@ export const openSourceProjects: Repository[] = [
       {
         type: "unikorn",
         label: "Aevum at Unikorn",
-        url: "https://unikorn.vn/p/aevum",
+        url: "https://unikorn.vn/p/aevum-os",
         icon: "github",
         iconUrl: "https://res.cloudinary.com/piperflow-cloud/image/upload/q_auto/f_auto/v1775366962/660955103_2354658361710639_5102364199747630608_n_yzieqw.png",
       },

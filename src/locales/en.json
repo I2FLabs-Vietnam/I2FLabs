@@ -1,324 +1,273 @@
 {
   "lang": {
-    "vi": "Vietnamese",
-    "en": "English",
-    "switch": "Language"
+    "vi": "VI",
+    "en": "EN",
+    "switch": "Switch language"
   },
   "nav": {
-    "brand": "I2FLABS",
-    "country": "VIETNAM",
-    "letsTalk": "Let's talk"
+    "brand": "I2FLabs Vietnam",
+    "whoWeAre": "About",
+    "mission": "Mission",
+    "products": "Products",
+    "algorithms": "Research",
+    "roadmap": "Roadmap",
+    "contact": "Contact",
+    "agentMode": "llms.txt"
   },
   "hero": {
-    "conversational": {
-      "subIntro": "Oh, hi! I'm An, your trusty (and slightly opinionated) assistant at I2F Labs.",
-      "initial": "Well, well, well... If it isn't my new favorite person. What's up?",
-      "copied": "Copied to clipboard!",
-      "options": {
-        "startProject": "Start a project",
-        "joinTeam": "Join the team",
-        "exploreResearch": "Discover our research",
-        "chatAn": "Chat with An",
-        "copyEmail": "Connect via Unikorn"
-      },
-      "responses": {
-        "startProject": "Exciting! Whether it's autonomous swarms, kernel architecture, or next-gen systems, let's turn your vision into production reality.",
-        "joinTeam": "We're always scouting for extraordinary minds — research fellows, systems engineers, and AI pioneers. Ready to build the future?",
-        "exploreResearch": "We architect from first principles: Neuro-symbolic AI, verifiable memory graphs, and high-throughput P2P protocol meshes.",
-        "chatAn": "Hehe! What can I help you with today? I can explain our architecture, review technical plans, or just keep you company!",
-        "copyEmail": "Connect with Founder directly at https://unikorn.vn/u/richard-nguyen"
-      }
-    },
-    "tagline": "I2FLabs Vietnam is a dynamic research lab dedicated to pushing the boundaries of artificial intelligence and building next-gen automation solutions.",
-    "oneLinerBadge": "CREW // RESEARCH TO REALITY",
-    "oneLiner": "Research doesn’t stop at slides, this crew ships it as real running infrastructure.",
-    "scrollHint": "Scroll to explore",
-    "intro": {
-      "label": "I2F Labs Viet Nam",
-      "tagline": "Agentic Research Team & Next-Gen Autonomous Intelligence.",
-      "desc": "Building agentic frameworks, decentralized OS kernels, and human-aligned AI infrastructure — shipped as real, verifiable systems."
-    }
+    "eyebrow": "I2FLabs Vietnam · Systems Research Lab",
+    "headline": "Advancing the scientific foundations of autonomous intelligence systems.",
+    "subheadline": "I2FLabs Vietnam is an independent research lab advancing autonomous systems architecture, core algorithms (AdLIF, HyperFold, MACH), and verifiable systems engineering. From Vietnam, we pursue foundational questions that shape the next generation of computing infrastructure.",
+    "primaryCta": "Explore Research",
+    "secondaryCta": "Explore Ecosystem"
   },
-  "brand": {
-    "line1": "We don't predict the future.",
-    "line2": "We automate it.",
-    "line3Prefix": "Initializing ",
-    "line3Brand": "I2FLabs Vietnam",
-    "line3Suffix": " — transforming research into intelligent infrastructure."
+  "whoWeAre": {
+    "label": "Who we are",
+    "title": "Engineers building the foundation for AI to work like a dependable teammate.",
+    "paragraphs": [
+      "I2FLabs Vietnam began with a simple frustration: AI shouldn't stay trapped inside disconnected chat windows. To carry real long-term work, AI needs to remember project context, test its work safely, and collaborate smoothly with humans.",
+      "We don't stop at papers on a shelf. Every piece of research is built into real software running on real machines, fast, transparent, and always under your control."
+    ],
+    "facts": [
+      {
+        "label": "Based in",
+        "value": "Vietnam"
+      },
+      {
+        "label": "Core focus",
+        "value": "AI operating systems, networking protocols, and safe execution sandboxes"
+      },
+      {
+        "label": "Approach",
+        "value": "Research tied to shipping, local-first execution, and clear verification"
+      }
+    ],
+    "teamLabel": "Founding & engineering team"
+  },
+  "mission": {
+    "label": "Mission",
+    "title": "Bringing AI research out of the lab and into everyday work.",
+    "lead": "Every tool we build follows three core principles so you stay firmly in control.",
+    "pillars": [
+      {
+        "title": "Research that ships",
+        "description": "Turning hard problems in memory and multi-AI coordination into fast, dependable tools that work every day."
+      },
+      {
+        "title": "Safe before it ships",
+        "description": "Every AI action runs inside an isolated testbed first, letting you preview, verify, and roll back at any time."
+      },
+      {
+        "title": "Own your infrastructure",
+        "description": "Open, local-first architecture so engineers and businesses are never locked inside opaque black boxes."
+      }
+    ]
+  },
+  "products": {
+    "label": "Products",
+    "title": "One cohesive ecosystem, solving each layer cleanly.",
+    "subtitle": "Five core projects built to work seamlessly together, from the central workspace to networking and safe execution.",
+    "visitLink": "Learn more",
+    "activeLabel": "Active",
+    "inLabsLabel": "In Labs",
+    "items": [
+      {
+        "id": "aevumos",
+        "name": "AevumOS",
+        "role": "Central workspace",
+        "status": "ACTIVE",
+        "summary": "Where people and multiple AI assistants collaborate on the same project with lasting memory and clear step-by-step control.",
+        "detail": "Keeps project knowledge intact from early ideas to production code so you never repeat yourself.",
+        "url": "https://unikorn.vn/p/aevum-os",
+        "repoUrl": ""
+      },
+      {
+        "id": "pipernet",
+        "name": "PiperNet",
+        "role": "Connection protocol",
+        "status": "ACTIVE",
+        "summary": "Lets AI systems verify identity and exchange data quickly and safely, from local machines to distributed networks.",
+        "detail": "Creates a trustworthy transport layer so AI teams coordinate smoothly across devices and organizations.",
+        "url": "",
+        "repoUrl": ""
+      },
+      {
+        "id": "piperflow",
+        "name": "PiperFlow",
+        "role": "Workflow orchestration",
+        "status": "ACTIVE",
+        "summary": "Turns complex multi-step work into clear automated pipelines where multiple AIs collaborate in parallel without losing context.",
+        "detail": "Makes multi-stage operations easy to trace, inspect, and reproduce reliably.",
+        "url": "https://unikorn.vn/p/piperflow",
+        "repoUrl": "https://piperflow.io.vn/"
+      },
+      {
+        "id": "pipersphere",
+        "name": "PiperSphere",
+        "role": "Shared skill library",
+        "status": "IN_LABS",
+        "summary": "Packages and shares proven workflows so AI teams learn instantly instead of being taught from scratch.",
+        "detail": "Turns your team's best engineering habits into reusable skills across projects.",
+        "url": "",
+        "repoUrl": ""
+      },
+      {
+        "id": "pipersandbox",
+        "name": "PiperSandbox",
+        "role": "Safe test environment",
+        "status": "IN_LABS",
+        "summary": "Lets AI write code, run tests, and verify outcomes inside an isolated space before touching live systems.",
+        "detail": "Eliminates the risk of unintended side effects in professional software engineering.",
+        "url": "",
+        "repoUrl": ""
+      }
+    ]
+  },
+  "algorithms": {
+    "label": "Lab research",
+    "title": "Two core research tracks: Neurotechnology and MAS & IoA.",
+    "subtitle": "We advance biologically inspired cognitive architectures alongside high-throughput Multi-Agent Systems and Internet of Agents infrastructure.",
+    "groups": [
+      {
+        "id": "neurotech",
+        "title": "Neurotechnology",
+        "subtitle": "Cognitive architectures, spiking neural dynamics, and distributed cognition.",
+        "items": [
+          {
+            "name": "AdLIF / SE-AdLIF",
+            "kind": "Adaptive Spiking Neural Dynamics",
+            "description": "A biologically inspired memory architecture enabling associative long-term recall and low-latency contextual retrieval.",
+            "application": "Living memory foundation at I2F Labs"
+          },
+          {
+            "name": "Triadic Temporal Cognition (TTC)",
+            "kind": "Three-Axis Temporal Reasoning",
+            "description": "A cognitive framework connecting past memory, present awareness, and forward projection so systems sustain coherent reasoning across long-horizon tasks.",
+            "application": "Long-horizon cognition research"
+          },
+          {
+            "name": "I2A & Mycelial Architecture",
+            "kind": "Counterfactual Imagination & Distributed Cognition",
+            "description": "Research enabling autonomous systems to evaluate outcomes prior to action, paired with distributed cognitive topologies for resilient adaptation.",
+            "application": "Cognitive architecture research"
+          }
+        ]
+      },
+      {
+        "id": "mas-ioa",
+        "title": "MAS & IoA",
+        "subtitle": "Multi-Agent Systems & Internet of Agents: protocols, isolated execution, and swarm consensus.",
+        "items": [
+          {
+            "name": "HyperFold (HFR-1)",
+            "kind": "Zero-Decompression Structural Archive",
+            "description": "A next-generation structural storage architecture allowing direct search and contextual querying across large repositories without unpacking the full archive.",
+            "application": "Context infrastructure research"
+          },
+          {
+            "name": "MACH Protocol",
+            "kind": "High-Throughput Tool Protocol",
+            "description": "A minimalist, low-latency communication protocol engineered for the agentic era, dramatically reducing overhead during tool discovery and invocation.",
+            "application": "Execution protocol research"
+          },
+          {
+            "name": "PBCE",
+            "kind": "Cognitive Boundary Verification",
+            "description": "An architectural framework safeguarding cognitive boundaries and ensuring trusted context integrity whenever autonomous systems interact.",
+            "application": "Systems safety research"
+          },
+          {
+            "name": "A2A Protocol",
+            "kind": "Inter-Agent Communication Protocol",
+            "description": "A standardized communication layer enabling autonomous systems to negotiate, delegate work, and synchronize state cleanly without conflicts or deadlocks.",
+            "application": "PiperNet networking research"
+          },
+          {
+            "name": "Virtual Sandbox",
+            "kind": "Isolated Multi-Agent Execution",
+            "description": "An isolation architecture allowing multiple autonomous systems to experiment, test, and validate changes concurrently without impacting live environments.",
+            "application": "Safe execution research"
+          },
+          {
+            "name": "NTBC Consensus",
+            "kind": "Decentralized Swarm Consensus",
+            "description": "A distributed consensus model enabling multiple autonomous agents with differing perspectives to weigh evidence and converge on reliable decisions without central control.",
+            "application": "Peer-review & consensus research"
+          }
+        ]
+      }
+    ]
+  },
+  "roadmap": {
+    "label": "Roadmap",
+    "title": "Deliberate steps from core foundations to an open ecosystem.",
+    "milestones": [
+      {
+        "year": "2025",
+        "status": "Completed",
+        "title": "Multi-AI coordination foundations & PiperFlow",
+        "description": "Solved how multiple AIs work in parallel without dropping shared context along the way."
+      },
+      {
+        "year": "2026",
+        "status": "In progress",
+        "title": "AevumOS & the PiperNet network",
+        "description": "Unifying persistent memory, safe isolated testing, and low-latency inter-AI networking."
+      },
+      {
+        "year": "2027+",
+        "status": "Horizon",
+        "title": "An open federated AI ecosystem",
+        "description": "Where AI systems across organizations verify trust, share knowledge, and collaborate transparently."
+      }
+    ]
   },
   "partners": {
-    "badge": "Partners // Ecosystem",
-    "titleLine1": "Collaboration",
-    "titleLine2": "network.",
-    "intro": "Teams and organizations we build with — automation, AI, and production-grade systems.",
-    "sub": "Scaling automation & AI, together"
+    "label": "Working alongside"
   },
-  "story": {
-    "sectionHeading": "The I2FLabs story",
-    "chapters": {
-      "01": {
-        "title": "Roots",
-        "headline": "Vietnam",
-        "lead": "I2FLabs began as a domestic research lab — a place to prove models, pipelines, and AI-first thinking before they reach production.",
-        "sub": "Một lab nghiên cứu trong nước — nơi thử nghiệm mô hình, pipeline và tư duy AI-First trước khi đưa ra thực địa."
-      },
-      "02": {
-        "title": "Lab DNA",
-        "headline": "Research first, operations next",
-        "lead": "We prioritize evidence: benchmarks, reproducibility, and scale paths — not one-off slides or demos.",
-        "sub": "Ưu tiên bằng chứng: benchmark, tái lập được và lộ trình mở rộng — không chỉ slide hay demo một lần."
-      },
-      "03": {
-        "title": "How we build",
-        "headline": "Purposeful automation",
-        "lead": "Agents, data, and observability are designed together — less manual glue, more reliability and auditability.",
-        "sub": "Agent, dữ liệu và giám sát được thiết kế cùng nhau: giảm thao tác tay, tăng độ tin cậy và kiểm toán."
-      },
-      "04": {
-        "title": "Together",
-        "headline": "Partners & ecosystem",
-        "lead": "The lab is open for collaboration: joint research, rapid prototypes, and clearly scoped delivery.",
-        "sub": "Lab mở cho hợp tác: đồng nghiên cứu, prototype nhanh và triển khai có giới hạn rõ."
-      }
-    },
-    "railMeta": "I2FLABS VIETNAM — STORY_MODE // HORIZONTAL_SCROLL",
-    "narrative": "Narrative",
-    "chapterReadout": "CH."
-  },
-  "research": {
-    "badge": "Vision 2026 // Deep Intelligence",
-    "titleLine1": "ARCHITECTING",
-    "titleLine2": "THE SINGULARITY.",
-    "body": "We are building the fundamental layers of autonomous intelligence — a future where machine logic and human ambition converge into a single, automated workflow.",
-    "pillars": [
-      { "label": "01_AUTONOMY", "value": "Self-correcting multi-agent swarms." },
-      { "label": "02_INTUITION", "value": "RAG-driven contextual awareness." },
-      { "label": "03_SYNERGY", "value": "Human–AI collaborative synthesis." }
-    ],
-    "footer": "[ Monitoring neural convergence ... ]"
-  },
-  "bento": {
-    "headingLine1": "Architecture",
-    "headingLine2": "Topology.",
-    "cards": [
+  "cta": {
+    "label": "Collaborate",
+    "title": "Let's build dependable systems together.",
+    "subtitle": "We welcome conversations with technology partners, long-term investors, and engineers who care deeply about systems craft.",
+    "tracks": [
       {
-        "title": "MODULE_01: RAG_KNOWLEDGE",
-        "description": "Cognitive retrieval engines bridging unstructured data with generative intellect."
+        "id": "partners",
+        "title": "Partners & Enterprise",
+        "description": "Joint research and real-world deployment of AI infrastructure.",
+        "action": "Connect on Unikorn",
+        "href": "https://unikorn.vn/u/richard-nguyen"
       },
       {
-        "title": "MODULE_02: MULTI_AGENT",
-        "description": "Swarm logic orchestration. Autonomous entities executing complex parallel workflows."
+        "id": "investors",
+        "title": "Long-term Investors",
+        "description": "Speak directly with our founding team about vision and roadmap.",
+        "action": "Send an email",
+        "href": "mailto:hainguyen0112358@gmail.com?subject=I2FLabs%20Vietnam%20Partnership%20Inquiry"
       },
       {
-        "title": "MODULE_03: VISION_MATRIX",
-        "description": "Ocular interpretation systems. Decoding absolute pixel truths."
-      },
-      {
-        "title": "MODULE_04: LLM_TUNING",
-        "description": "Neural pathway optimization. Sculpting models to exact domain frequencies."
-      },
-      {
-        "title": "SYS.PIPERFLOW",
-        "description": "The overarching intelligence architecture platform."
+        "id": "engineers",
+        "title": "Engineers & Researchers",
+        "description": "Collaborate on autonomous systems research and help build our core infrastructure.",
+        "action": "Send an email",
+        "href": "mailto:hainguyen0112358@gmail.com?subject=I2FLabs%20Vietnam%20Research%20and%20Engineering"
       }
     ]
   },
-  "process": {
-    "badge": "Operations // Delivery chain",
-    "titleLine1": "From",
-    "titleLine2": "hypothesis to production.",
-    "intro": "A clear pipeline to de-risk AI delivery: align the problem, prove value with prototypes, integrate safely, then observe and improve after go-live.",
-    "steps": [
-      {
-        "id": "01",
-        "title": "Problem framing",
-        "body": "Align business goals, available data, compliance constraints, and measurable success criteria before writing code."
-      },
-      {
-        "id": "02",
-        "title": "Evidence-backed prototypes",
-        "body": "Fast experiments on real data, reproducible benchmarks, and explicit no-go boundaries before scaling scope."
-      },
-      {
-        "id": "03",
-        "title": "Integration & safety",
-        "body": "Wire pipelines into existing systems: APIs, IAM, logging, human fallbacks, and playbooks for model drift."
-      },
-      {
-        "id": "04",
-        "title": "Observe & improve",
-        "body": "Track output quality, latency, cost, and UX; iterate in short cycles with an audit trail."
-      }
-    ]
+  "agentMode": {
+    "title": "Summary for AI & Engineers",
+    "subtitle": "Structured content served from /llms.txt for quick reading or direct context loading.",
+    "copyBtn": "Copy",
+    "copiedBtn": "Copied",
+    "openRawBtn": "Open raw file",
+    "closeLabel": "Close"
   },
-  "openLabs": {
-    "badge": "Source // Community",
-    "titleLine1": "Tech",
-    "titleLine2": "Labs.",
-    "intro": "We ship parts of our work in the open for reuse, learning, and contribution — from agent platforms to lab-facing experiments.",
-    "viewRepo": "View on GitHub",
-    "metaStars": "Stars",
-    "metaForks": "Forks"
-  },
-  "metrics": {
-    "badge": "Metrics // Lab pulse",
-    "titleLine1": "Operational",
-    "titleLine2": "signals.",
-    "intro": "A compact view of R&D rhythm, integrations, and openness — rendered as dark, minimal charts for quick scanning.",
-    "disclaimer": "Illustrative internal scale — replace with audited figures in copy when available.",
-    "items": [
-      {
-        "label": "Prototype cycles / year",
-        "value": "24+",
-        "caption": "Experiment loops with benchmarks and written outcomes.",
-        "chartType": "bars",
-        "chartData": [32, 44, 38, 58, 52, 71, 64, 86]
-      },
-      {
-        "label": "Production-integrated flows",
-        "value": "18",
-        "caption": "AI/agent pipelines wired into live operations.",
-        "chartType": "line",
-        "chartData": [4, 6, 7, 9, 11, 13, 15, 18]
-      },
-      {
-        "label": "Open releases",
-        "value": "12",
-        "caption": "Public repos, modules, or starter kits on GitHub.",
-        "chartType": "bars",
-        "chartData": [12, 18, 15, 22, 19, 25, 21, 28]
-      },
-      {
-        "label": "Observability coverage",
-        "value": "72%",
-        "caption": "Share of flows with logging, alerts, or periodic review.",
-        "chartType": "radial",
-        "chartData": [72]
-      }
-    ]
-  },
-  "careers": {
-    "badge": "Careers // Grow the lab",
-    "titleLine1": "Join the",
-    "titleLine2": "crew.",
-    "intro": "We look for builders who want to push AI-first automation — close to research, but always biased toward systems that ship.",
-    "cta": "Apply / Get in touch",
-    "roles": [
-      {
-        "title": "ML / Agent systems engineer",
-        "type": "Full-time",
-        "location": "Vietnam (flexible)",
-        "summary": "Design and ship LLM, RAG, and multi-agent orchestration pipelines; strong preference for eval discipline and safe operations.",
-        "tags": ["Python", "PyTorch / vLLM", "RAG", "Evals"]
-      },
-      {
-        "title": "Full-stack / Platform engineer",
-        "type": "Full-time",
-        "location": "Hybrid",
-        "summary": "Product layer around APIs, dashboards, and delivery: TypeScript, lean infra, CI/CD, and observability baked in.",
-        "tags": ["TypeScript", "React", "API design", "K8s / Docker"]
-      },
-      {
-        "title": "Research associate (AI)",
-        "type": "Intern / Part-time",
-        "location": "Remote-first",
-        "summary": "Support model experiments, documentation, and reproducibility; suited to strong CS/math students or early-career researchers.",
-        "tags": ["Experiments", "Documentation", "Reproducibility"]
-      }
-    ]
-  },
-  "faq": {
-    "badge": "FAQ // Lab lens",
-    "titleLine1": "Innovation era",
-    "titleLine2": "& young labs.",
-    "intro": "A few questions on Vietnam’s innovation context and how small labs are carving out a new role.",
-    "items": [
-      {
-        "q": "Why are young labs surfacing more visibly in Vietnam right now?",
-        "a": "A deep engineering bench, lower cost to experiment with GenAI and automation, and growing demand from SMEs for pragmatic AI integration — together creating space for small R&D groups closer to the market than pure outsourcing shops."
-      },
-      {
-        "q": "How is a research lab different from a traditional outsourcing team?",
-        "a": "Outsourcing optimizes for fixed specs and timelines; labs often keep an internal agenda (exploration, open code, technical writing) and accept experiment risk in exchange for longer-term product or IP advantage."
-      },
-      {
-        "q": "How can a young lab stay solvent while keeping research alive?",
-        "a": "Many combine paid integration work with open tracks (OSS, templates, training) for cash flow and reputation. Clear boundaries between billable and exploratory work help avoid burnout."
-      },
-      {
-        "q": "How does the GenAI era change expectations of Vietnamese labs?",
-        "a": "Clients expect faster loops from idea to demo within weeks, but are also more sensitive to risk (hallucinations, data leakage). Labs must speak both product and compliance — not only model accuracy."
-      },
-      {
-        "q": "What role does open source play for a small lab?",
-        "a": "It is a hiring channel, learning surface, and low-cost credibility signal. Selective contributions align the lab with global tooling standards instead of rebuilding in isolation."
-      },
-      {
-        "q": "Should SMEs partner with a young lab instead of a large vendor?",
-        "a": "It depends on the problem: young labs are often nimble and close to decision-making engineers — great for prototypes and deep integration; large vendors fit when you need SLA, scale, and long contracts. Start small with clear metrics and data ownership."
-      }
-    ]
-  },
-  "team": {
-    "titleBefore": "The ",
-    "titleHighlight": "minds",
-    "titleAfter": " behind the intelligence.",
-    "subtitle": "A diverse group of researchers and engineers united by a passion for automation and cutting-edge technology."
-  },
-  "contact": {
-    "titleBefore": "Establish ",
-    "titleHighlight": "Connection",
-    "titleAfter": ".",
-    "intro": "Ready to collaborate on your next project? We'd love to hear from you and discuss how we can help bring your ideas to life.",
-    "formTitle": "Send a message",
-    "name": "Name",
-    "namePh": "Your name",
-    "email": "Email",
-    "subject": "Subject",
-    "subjectPh": "What's this about?",
-    "message": "Message",
-    "messagePh": "Tell us about your project...",
-    "submit": "Send message",
-    "infoTitle": "Contact info",
-    "location": "Location",
-    "followTitle": "Follow us",
-    "followBody": "Follow us for the latest updates on our projects, research, and insights into emerging technologies."
+  "closingQuote": {
+    "lead": "We're already in 2035,",
+    "punch": "please don't ask why.",
+    "sub": "I2F Labs Vietnam"
   },
   "footer": {
-    "columns": [
-      {
-        "title": "Products",
-        "links": ["PiperFlow", "Knowledge Base", "AI Agents", "API Reference"]
-      },
-      {
-        "title": "Research",
-        "links": ["Long-context LLMs", "Multi-Agent RAG", "Computer Vision", "Ethics in AI"]
-      },
-      {
-        "title": "Lab",
-        "links": ["About Us", "Team", "Careers", "Blog"]
-      },
-      {
-        "title": "Legal",
-        "links": ["Privacy Policy", "Terms of Service", "Cookie Policy"]
-      }
-    ],
-    "copyright": "© 2026 I2FLabs Vietnam. All rights reserved.",
-    "status": "All systems operational"
-  },
-  "loading": {
-    "sysInit": "/SYS_INIT",
-    "accessGranted": "ACCESS GRANTED",
-    "terminalTitle": "SYSTEM FEEDBACK // NODE_SECURE",
-    "corner": "SECURE_CORE // V4.02-STABLE",
-    "logs": [
-      "> INITIALIZING_COGNITIVE_MESH...",
-      "> LOADING_NEURAL_WEIGHTS_V4.2...",
-      "> SYNCHRONIZING_VIETNAM_TACTICAL_DATA...",
-      "> SECURING_QUANTUM_HANDSHAKE...",
-      "> ESTABLISHING_LAB_CONNECTIVITY...",
-      "> DEPLOYING_AUTOMATION_STREAMS...",
-      "> SYSTEM_READINESS_CONFIRMED."
-    ]
+    "copyright": "I2FLabs Viet Nam",
+    "backToTop": "Back to top"
   }
 }

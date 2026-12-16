@@ -42,6 +42,7 @@ export class IntentRadar {
   }
 
   onPointerMove(e) {
+    if (!this.targets || this.targets.length === 0) return;
     const now = performance.now();
     const dt = now - this.lastTime;
     if (dt < 16) return; // Sample at ~60Hz to conserve CPU
@@ -90,7 +91,7 @@ export class IntentRadar {
       const dy = cy - y;
       const dist = Math.hypot(dx, dy);
 
-      if (dist < reachRadius) {
+      if (dist < reachRadius && dist > 0) {
         // Dot product normalized cosine angle: cos(theta) = (v . D) / (|v| * |D|)
         const cosTheta = (vx * dx + vy * dy) / (speed * dist);
 

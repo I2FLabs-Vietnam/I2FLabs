@@ -23,8 +23,8 @@ export declare const hardwareGovernor: HardwareGovernor;
 export declare class IntentRadar {
   constructor(governor: HardwareGovernor, onIntent: (id: string) => void);
   start(): void;
-  destroy(): void;
-  registerTargets(targets: Array<{ id: string; element: HTMLElement }>): void;
+  stop(): void;
+  registerTargets(targets: Array<{ id: string; selector: string }>): void;
 }
 
 export declare class AevumOmegaEngine {
