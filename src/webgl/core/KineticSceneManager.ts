@@ -43,15 +43,17 @@ export class KineticSceneManager {
   private readonly brandTex: THREE.DataTexture;
   private readonly easterTex: THREE.DataTexture;
 
-  private easterActive = false;
-  private easterAge = 0;
-  private easterDuration = 5.2;
-  private easterCooldown = 2.0; // First playful phrase glides across after ~2s
-  private easterRow = 8;
-  private easterPhraseIdx = 0;
-  private easterDir = 1;
-  private easterStartCol = -20;
-  private easterEndCol = 100;
+  private readonly easterSlots = Array.from({ length: 3 }, () => ({
+    active: false,
+    delay: 0,
+    age: 0,
+    duration: 8.5,
+    row: 8,
+    phraseIdx: 0,
+    startCol: -20,
+    endCol: 100,
+  }));
+  private easterWaveCooldown = 1.4; // First playful phrase wave glides across after ~1.4s
 
   private readonly resizeObserver: ResizeObserver;
   private readonly intersectionObserver: IntersectionObserver;
@@ -160,9 +162,15 @@ export class KineticSceneManager {
         uCodeCols: { value: CODE_TEX_WIDTH },
         uMaskScale: { value: options.maskScale ?? 0.64 },
         uMaskCenter: { value: new THREE.Vector2(0.73, 0.52) },
-        uEasterRect: { value: new THREE.Vector4(-50, 0, 0, 0) },
+        uEasterRects: {
+          value: [
+            new THREE.Vector4(-50, 0, 0, 0),
+            new THREE.Vector4(-50, 0, 0, 0),
+            new THREE.Vector4(-50, 0, 0, 0),
+          ],
+        },
         uEasterMeta: { value: new THREE.Vector2(EASTER_TEX_WIDTH, EASTER_TEX_HEIGHT) },
-        uEasterAlpha: { value: 0 },
+        uEasterAlphas: { value: [0, 0, 0] },
       },
     });
 
@@ -352,49 +360,103 @@ export class KineticSceneManager {
     this.quadMat.uniforms.uPointer.value.set(this.pointerX, this.pointerY);
     this.quadMat.uniforms.uScrollExit.value = this.smoothScrollExit;
 
-    // Update occasional funny Easter-egg phrase gliding across a random row
+    // Update occasional funny Easter-egg phrases (1 to 3 concurrent random slots, gentle speed)
+    const easterRects = this.quadMat.uniforms.uEasterRects.value as THREE.Vector4[];
+    const easterAlphas = this.quadMat.uniforms.uEasterAlphas.value as number[];
+
     if (!this.reducedMotion) {
-      if (!this.easterActive) {
-        this.easterCooldown -= dt;
-        if (this.easterCooldown <= 0) {
+      let anyActive = false;
+      for (let i = 0; i < this.easterSlots.length; i++) {
+        if (this.easterSlots[i].active) {
+          anyActive = true;
+          break;
+        }
+      }
+
+      if (!anyActive) {
+        this.easterWaveCooldown -= dt;
+        if (this.easterWaveCooldown <= 0) {
           const grid = this.quadMat.uniforms.uGridSize.value as THREE.Vector2;
           const cols = Math.max(36, Math.round(grid.x));
           const rows = Math.max(24, Math.round(grid.y));
-          this.easterPhraseIdx = Math.floor(Math.random() * EASTER_PHRASES.length);
-          const phraseLen = EASTER_PHRASES[this.easterPhraseIdx].length;
-          // Pick a random row across upper/lower/side bands
-          this.easterRow = 2 + Math.floor(Math.random() * Math.max(4, rows - 5));
-          this.easterDir = Math.random() < 0.5 ? 1 : -1;
-          this.easterStartCol = this.easterDir === 1 ? -phraseLen : cols + 2;
-          this.easterEndCol = this.easterDir === 1 ? cols + 2 : -phraseLen;
-          this.easterDuration = 4.6 + Math.random() * 1.8;
-          this.easterAge = 0;
-          this.easterActive = true;
-        }
-        this.quadMat.uniforms.uEasterAlpha.value = 0;
-      } else {
-        this.easterAge += dt;
-        const progress = Math.min(1, this.easterAge / this.easterDuration);
-        const col = THREE.MathUtils.lerp(this.easterStartCol, this.easterEndCol, progress);
-        const phraseLen = EASTER_PHRASES[this.easterPhraseIdx].length;
-        // Soft fade in/out envelope
-        const env = Math.sin(progress * Math.PI);
-        this.quadMat.uniforms.uEasterRect.value.set(
-          col,
-          this.easterRow,
-          this.easterPhraseIdx,
-          phraseLen
-        );
-        this.quadMat.uniforms.uEasterAlpha.value = Math.min(1, env * 1.6);
+          const roll = Math.random();
+          const spawnCount = roll < 0.34 ? 1 : roll < 0.72 ? 2 : 3;
 
-        if (progress >= 1) {
-          this.easterActive = false;
-          this.easterCooldown = 4.2 + Math.random() * 4.2;
-          this.quadMat.uniforms.uEasterAlpha.value = 0;
+          const pickedRows: number[] = [];
+          const pickedPhrases: number[] = [];
+
+          for (let i = 0; i < spawnCount; i++) {
+            let row = 2 + Math.floor(Math.random() * Math.max(4, rows - 5));
+            for (let attempt = 0; attempt < 10; attempt++) {
+              const candidate = 2 + Math.floor(Math.random() * Math.max(4, rows - 5));
+              if (pickedRows.every((r) => Math.abs(r - candidate) >= 3)) {
+                row = candidate;
+                break;
+              }
+            }
+            pickedRows.push(row);
+
+            let phraseIdx = Math.floor(Math.random() * EASTER_PHRASES.length);
+            for (let attempt = 0; attempt < 8; attempt++) {
+              if (!pickedPhrases.includes(phraseIdx)) break;
+              phraseIdx = Math.floor(Math.random() * EASTER_PHRASES.length);
+            }
+            pickedPhrases.push(phraseIdx);
+
+            const phraseLen = EASTER_PHRASES[phraseIdx].length;
+            const dir = Math.random() < 0.5 ? 1 : -1;
+            const slot = this.easterSlots[i];
+            slot.active = true;
+            slot.delay = i * (0.55 + Math.random() * 0.85);
+            slot.age = 0;
+            slot.duration = 7.8 + Math.random() * 2.8;
+            slot.row = row;
+            slot.phraseIdx = phraseIdx;
+            slot.startCol = dir === 1 ? -phraseLen : cols + 2;
+            slot.endCol = dir === 1 ? cols + 2 : -phraseLen;
+          }
         }
       }
+
+      let stillRunning = false;
+      for (let i = 0; i < this.easterSlots.length; i++) {
+        const slot = this.easterSlots[i];
+        if (!slot.active) {
+          easterAlphas[i] = 0;
+          continue;
+        }
+        if (slot.delay > 0) {
+          slot.delay -= dt;
+          easterAlphas[i] = 0;
+          stillRunning = true;
+          continue;
+        }
+
+        slot.age += dt;
+        const progress = Math.min(1, slot.age / slot.duration);
+        const col = THREE.MathUtils.lerp(slot.startCol, slot.endCol, progress);
+        const phraseLen = EASTER_PHRASES[slot.phraseIdx].length;
+        const env = Math.sin(progress * Math.PI);
+
+        easterRects[i].set(col, slot.row, slot.phraseIdx, phraseLen);
+        easterAlphas[i] = Math.min(1, env * 1.6);
+
+        if (progress >= 1) {
+          slot.active = false;
+          easterAlphas[i] = 0;
+        } else {
+          stillRunning = true;
+        }
+      }
+
+      if (!stillRunning && anyActive) {
+        this.easterWaveCooldown = 3.0 + Math.random() * 3.8;
+      }
     } else {
-      this.quadMat.uniforms.uEasterAlpha.value = 0;
+      for (let i = 0; i < this.easterSlots.length; i++) {
+        this.easterSlots[i].active = false;
+        easterAlphas[i] = 0;
+      }
     }
 
     this.renderer.render(this.postScene, this.postCamera);

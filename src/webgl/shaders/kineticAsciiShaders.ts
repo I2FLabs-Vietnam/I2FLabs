@@ -28,9 +28,9 @@ export const KINETIC_ASCII_FRAGMENT_SHADER = /* glsl */ `
   uniform float uCodeCols;
   uniform float uMaskScale;
   uniform vec2 uMaskCenter;
-  uniform vec4 uEasterRect;   // x: startCol, y: row, z: phraseIdx, w: phraseLen
-  uniform vec2 uEasterMeta;   // x: texWidth, y: texHeight
-  uniform float uEasterAlpha; // 0..1 smooth fade envelope
+  uniform vec4 uEasterRects[3];   // x: startCol, y: row, z: phraseIdx, w: phraseLen
+  uniform vec2 uEasterMeta;       // x: texWidth, y: texHeight
+  uniform float uEasterAlphas[3]; // 0..1 smooth fade envelope per slot
 
   // Deterministic 2D hash
   float hash21(vec2 p) {
@@ -96,9 +96,9 @@ export const KINETIC_ASCII_FRAGMENT_SHADER = /* glsl */ `
     vec2 vDiff = (cellCenterUv - 0.5) * vec2(aspect * 0.72, 1.0);
     float vignette = clamp(1.0 - dot(vDiff, vDiff) * 1.15, 0.18, 1.0);
 
-    // Ambient scrolling monospace stream (alternating horizontal drift)
+    // Ambient scrolling monospace stream (calm horizontal drift)
     float rowDir = mod(cell.y, 2.0) < 0.5 ? 1.0 : -1.0;
-    float drift = uReducedMotion > 0.5 ? 0.0 : uTime * 2.1 * rowDir;
+    float drift = uReducedMotion > 0.5 ? 0.0 : uTime * 1.4 * rowDir;
     float codeCol = mod(cell.x + floor(drift) + cell.y * 13.0, uCodeCols);
     float codeRow = mod(cell.y, uCodeRows);
     float ambientGlyph = texture2D(
@@ -118,18 +118,24 @@ export const KINETIC_ASCII_FRAGMENT_SHADER = /* glsl */ `
     float maskPresence = smoothstep(0.22, 0.72, maskLum);
     float chosenGlyph = maskPresence > 0.22 ? brandGlyph : ambientGlyph;
 
-    // Occasional funny Easter-egg phrase gliding across the background grid
+    // Occasional funny Easter-egg phrases (1 to 3 concurrent slots) gliding across the background grid
     float easterHit = 0.0;
-    if (uEasterAlpha > 0.01 && maskPresence < 0.25 && abs(cell.y - uEasterRect.y) < 0.5) {
-      float localCol = cell.x - floor(uEasterRect.x);
-      if (localCol >= 0.0 && localCol < uEasterRect.w) {
-        float eGlyph = texture2D(
-          uEasterTex,
-          vec2((localCol + 0.5) / uEasterMeta.x, (uEasterRect.z + 0.5) / uEasterMeta.y)
-        ).r * 255.0;
-        if (eGlyph > 0.5) {
-          chosenGlyph = eGlyph;
-          easterHit = uEasterAlpha;
+    if (maskPresence < 0.25) {
+      for (int s = 0; s < 3; s++) {
+        float slotAlpha = uEasterAlphas[s];
+        vec4 rect = uEasterRects[s];
+        if (slotAlpha > 0.01 && abs(cell.y - rect.y) < 0.5) {
+          float localCol = cell.x - floor(rect.x);
+          if (localCol >= 0.0 && localCol < rect.w) {
+            float eGlyph = texture2D(
+              uEasterTex,
+              vec2((localCol + 0.5) / uEasterMeta.x, (rect.z + 0.5) / uEasterMeta.y)
+            ).r * 255.0;
+            if (eGlyph > 0.5) {
+              chosenGlyph = eGlyph;
+              easterHit = max(easterHit, slotAlpha);
+            }
+          }
         }
       }
     }
@@ -137,14 +143,14 @@ export const KINETIC_ASCII_FRAGMENT_SHADER = /* glsl */ `
     // Sample glyph alpha
     float glyphAlpha = sampleGlyph(chosenGlyph, cellUv);
 
-    // Luminance tiers: Charcoal Silk (#131417), airy misty stream, gentle Easter glow, crisp ivory (#ECEEF2)
-    float ambientLum = (0.13 + pointerGlow * 0.24) * vignette;
-    ambientLum = mix(ambientLum, 0.48, easterHit);
+    // Luminance tiers: Charcoal Silk (#131417), airy misty stream, clear Easter glow, crisp ivory (#ECEEF2)
+    float ambientLum = (0.18 + pointerGlow * 0.26) * vignette;
+    ambientLum = mix(ambientLum, 0.78, easterHit);
     float emblemLum = mix(0.32, 0.98, smoothstep(0.24, 0.80, maskLum));
     float finalLum = mix(ambientLum, emblemLum, maskPresence);
 
     vec3 bgColor = vec3(0.0745, 0.0784, 0.0902); // #131417 Charcoal Silk
-    vec3 inkColor = mix(vec3(0.76, 0.79, 0.85), vec3(0.925, 0.933, 0.949), maskPresence);
+    vec3 inkColor = mix(vec3(0.76, 0.79, 0.85), vec3(0.925, 0.933, 0.949), max(maskPresence, easterHit * 0.85));
 
     vec3 color = mix(bgColor, inkColor, clamp(glyphAlpha * finalLum, 0.0, 1.0));
     gl_FragColor = vec4(color, 1.0);
