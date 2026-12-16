@@ -21,7 +21,7 @@ export const teamMembers: TeamMember[] = [
     role: "Founder & Lab Director",
     bio: "Pioneering deterministic agentic kernels, distributed memory graphs, and high-performance neural runtimes.",
     image:
-      "https://res.cloudinary.com/piperflow-cloud/image/upload/q_auto/f_auto/w_800/v1797386002/image_20261113-040710_msepun.png",
+      "https://res.cloudinary.com/piperflow-cloud/image/upload/v1797395325/Ch%C3%A2n_dung_%C4%91i%E1%BB%87n_%E1%BA%A3nh_tr%C3%AAn_n%E1%BB%81n_%C4%91%E1%BB%8F_th%E1%BA%ABm_1_glvmc5.png",
     social: {
       github: "https://github.com/hainguyen011",
       facebook: "https://www.facebook.com/Haiii191",

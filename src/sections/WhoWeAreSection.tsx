@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { Mail } from 'lucide-react';
+import { Facebook, Github, Linkedin, Mail, Twitter } from 'lucide-react';
 import { teamMembers, type TeamMember } from '../data/teamData';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -13,6 +13,19 @@ interface FactItem {
   value: string;
 }
 
+const SOCIAL_ICON_ITEMS: Array<{
+  key: keyof TeamMember['social'];
+  label: string;
+  Icon: typeof Github;
+  isEmail?: boolean;
+}> = [
+  { key: 'github', label: 'GitHub', Icon: Github },
+  { key: 'linkedin', label: 'LinkedIn', Icon: Linkedin },
+  { key: 'twitter', label: 'Twitter', Icon: Twitter },
+  { key: 'facebook', label: 'Facebook', Icon: Facebook },
+  { key: 'email', label: 'Email', Icon: Mail, isEmail: true },
+];
+
 function PortraitCard({
   member,
   aspectClass,
@@ -21,6 +34,7 @@ function PortraitCard({
   aspectClass: string;
 }) {
   const isAn = member.name === 'An';
+  const isHai = member.name === 'Hai Nguyen';
 
   return (
     <article data-convex className="group will-change-transform">
@@ -31,7 +45,11 @@ function PortraitCard({
           loading="lazy"
           decoding="async"
           className={`masonry-img w-full h-full object-cover grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition-[filter,opacity] duration-500 will-change-transform ${
-            isAn ? 'object-top scale-[1.12] origin-top' : 'scale-[1.06]'
+            isAn
+              ? 'object-top scale-[1.12] origin-top'
+              : isHai
+                ? 'object-top scale-[1.06] origin-top'
+                : 'scale-[1.06]'
           }`}
         />
       </div>
@@ -41,16 +59,23 @@ function PortraitCard({
           <p className="mt-1 text-sm text-ink-secondary leading-snug">{member.role}</p>
         </div>
 
-        <div className="flex items-center gap-3 pt-0.5">
-          {member.social.email && (
-            <a
-              href={`mailto:${member.social.email}`}
-              className="text-ink-muted hover:text-ink-primary transition-colors"
-              aria-label={`${member.name} Email`}
-            >
-              <Mail className="w-4 h-4" strokeWidth={1.5} />
-            </a>
-          )}
+        <div className="flex items-center gap-3 pt-0.5 shrink-0">
+          {SOCIAL_ICON_ITEMS.map(({ key, label, Icon, isEmail }) => {
+            const raw = member.social[key]?.trim();
+            if (!raw) return null;
+            return (
+              <a
+                key={key}
+                href={isEmail ? `mailto:${raw}` : raw}
+                target={isEmail ? undefined : '_blank'}
+                rel={isEmail ? undefined : 'noreferrer'}
+                className="text-ink-muted hover:text-ink-primary transition-colors"
+                aria-label={`${member.name} ${label}`}
+              >
+                <Icon className="w-4 h-4" strokeWidth={1.5} />
+              </a>
+            );
+          })}
         </div>
       </div>
     </article>
