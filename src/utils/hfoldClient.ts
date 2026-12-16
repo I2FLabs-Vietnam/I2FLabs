@@ -2,11 +2,9 @@
  * I2FLabs HyperFold Client Runtime (HF1 Wire Format)
  * - Fetches only the exact compressed byte range (HTTP 206) for each locale or data slice.
  * - Decompresses natively via DecompressionStream('deflate-raw') (0 KB decompression library).
- * - Collaborates seamlessly with /hfold-sw.js VFS for Zero-RTT offline reads.
+ * - Collaborates seamlessly with /hfold-sw.js VFS for Zero-RTT offline reads (incl. lazy JS chunks & assets).
  * - Includes 100% automatic dynamic-import fallback for legacy browsers or transient network issues.
  */
-
-import { HFOLD_DIR_END, HFOLD_URL } from '../data/hfoldManifest';
 
 export type SupportedLang = 'vi' | 'en';
 
@@ -19,8 +17,9 @@ interface HfoldSliceMeta {
   mime?: string;
 }
 
+const HFOLD_URL = '/i2flabs.hfold';
 const HFOLD_HEADER_BYTES = 24;
-const INITIAL_MOUNT_BYTES = Math.max(4096, HFOLD_DIR_END || 4096);
+const INITIAL_MOUNT_BYTES = 8192; // Single 1-RTT mount covering header + JSON directory
 
 let directoryMap: Map<string, HfoldSliceMeta> | null = null;
 let directoryPromise: Promise<Map<string, HfoldSliceMeta>> | null = null;

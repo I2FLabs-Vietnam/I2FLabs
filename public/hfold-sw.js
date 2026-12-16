@@ -1,13 +1,15 @@
-/* I2FLabs HyperFold Virtual FS Service Worker (v1)
- * - Serves HTTP 206 Range slices of /i2flabs.<hash>.hfold directly from RAM/Cache Storage in <1ms (Zero-RTT + Offline).
- * - Serves folded static `asset:*` payloads (llms.txt, icons, brand marks, partner logos) directly from RAM via DecompressionStream('deflate-raw').
+/* I2FLabs HyperFold Virtual FS Service Worker (v2)
+ * - Serves HTTP 206 Range slices of /i2flabs.hfold directly from RAM/Cache Storage in <1ms (Zero-RTT + Offline).
+ * - Serves folded lazy JS chunks (/assets/*.js) and static assets (llms.txt, icons, brand marks, partner logos)
+ *   directly from RAM via DecompressionStream('deflate-raw').
  * - Never intercepts /api/*, OAuth callbacks, or HTML navigation routes.
  */
-const HFOLD_CACHE = 'i2flabs-hfold-v1';
+const HFOLD_CACHE = 'i2flabs-hfold-v2';
 const HFOLD_HEADER_BYTES = 24;
 const HFOLD_PATH_RE = /^\/i2flabs(?:\.[a-f0-9]+)?\.hfold$/i;
+const DEFAULT_HFOLD_URL = '/i2flabs.hfold';
 
-let activeHfoldUrl = null;
+let activeHfoldUrl = DEFAULT_HFOLD_URL;
 let vfsBuffer = null;
 let vfsAssetIndex = null;
 let vfsLoadPromise = null;
@@ -115,19 +117,7 @@ async function warmArchiveToVfs(hfoldUrl) {
   if (!hfoldUrl) return;
   try {
     const cache = await caches.open(HFOLD_CACHE);
-    const existing = await cache.match(hfoldUrl);
-    if (existing) {
-      const ab = await existing.arrayBuffer();
-      if (ab.byteLength >= HFOLD_HEADER_BYTES) {
-        const bytes = new Uint8Array(ab);
-        vfsBuffer = bytes;
-        activeHfoldUrl = hfoldUrl;
-        vfsAssetIndex = parseAssetIndex(bytes);
-        return;
-      }
-    }
-
-    const res = await fetch(hfoldUrl, { cache: 'default' });
+    const res = await fetch(hfoldUrl, { cache: 'no-cache' });
     if (res.ok && res.status === 200) {
       const clone = res.clone();
       await cache.put(hfoldUrl, clone);
@@ -181,7 +171,7 @@ function buildRangeResponse(buf, rangeHeader, isHead) {
   const baseHeaders = {
     'Content-Type': 'application/octet-stream',
     'Accept-Ranges': 'bytes',
-    'Cache-Control': 'public, max-age=31536000, immutable',
+    'Cache-Control': 'public, max-age=0, must-revalidate',
     'X-HyperFold-Source': 'sw-vfs-206',
   };
 
@@ -247,31 +237,38 @@ self.addEventListener('fetch', (event) => {
   if (
     req.method === 'GET' &&
     typeof DecompressionStream !== 'undefined' &&
-    vfsBuffer &&
-    vfsAssetIndex &&
-    vfsAssetIndex.has(url.pathname)
+    (url.pathname.startsWith('/assets/') || (vfsAssetIndex && vfsAssetIndex.has(url.pathname)))
   ) {
-    const meta = vfsAssetIndex.get(url.pathname);
-    if (meta && meta.offset + meta.compressedBytes <= vfsBuffer.byteLength) {
-      event.respondWith(
-        (async () => {
-          try {
-            const compressed = vfsBuffer.subarray(meta.offset, meta.offset + meta.compressedBytes);
-            const raw = await inflateRawBytes(compressed);
-            return new Response(raw, {
-              status: 200,
-              headers: {
-                'Content-Type': meta.mime || 'application/octet-stream',
-                'Content-Length': String(raw.byteLength),
-                'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
-                'X-HyperFold-Source': 'sw-vfs-asset',
-              },
-            });
-          } catch {
-            return fetch(req);
+    event.respondWith(
+      (async () => {
+        if (!vfsBuffer || !vfsAssetIndex) {
+          await ensureVfsFromCache(activeHfoldUrl);
+        }
+        if (vfsBuffer && vfsAssetIndex && vfsAssetIndex.has(url.pathname)) {
+          const meta = vfsAssetIndex.get(url.pathname);
+          if (meta && meta.offset + meta.compressedBytes <= vfsBuffer.byteLength) {
+            try {
+              const compressed = vfsBuffer.subarray(meta.offset, meta.offset + meta.compressedBytes);
+              const raw = await inflateRawBytes(compressed);
+              const isImmutableChunk = url.pathname.startsWith('/assets/');
+              return new Response(raw, {
+                status: 200,
+                headers: {
+                  'Content-Type': meta.mime || 'application/octet-stream',
+                  'Content-Length': String(raw.byteLength),
+                  'Cache-Control': isImmutableChunk
+                    ? 'public, max-age=31536000, immutable'
+                    : 'public, max-age=3600, stale-while-revalidate=86400',
+                  'X-HyperFold-Source': 'sw-vfs-asset',
+                },
+              });
+            } catch {
+              return fetch(req);
+            }
           }
-        })()
-      );
-    }
+        }
+        return fetch(req);
+      })()
+    );
   }
 });

@@ -127,12 +127,24 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
     const boxSize = 8;
     const spotlightRadius = 210;
     const spotlightRadiusSq = spotlightRadius * spotlightRadius;
+    const crumbleRadius = 132;
+    const crumbleRadiusSq = crumbleRadius * crumbleRadius;
 
     let rowEdgeFade = new Float32Array(0);
     let rowDiag = new Float32Array(0);
     let colDiag = new Float32Array(0);
+    let cellFall = new Float32Array(0);
+    let cellVel = new Float32Array(0);
+    let cellWait = new Float32Array(0);
+    let cellSeed = new Float32Array(0);
     const bucketCounts = new Int32Array(QUOTE_ALPHA_BUCKETS);
+    // Stride 3 per cell: [x, y, size]
     let bucketCoords: Int16Array[] = Array.from({ length: QUOTE_ALPHA_BUCKETS }, () => new Int16Array(0));
+
+    const hashCell = (r: number, c: number): number => {
+      const h = Math.sin(r * 127.1 + c * 311.7) * 43758.5453123;
+      return h - Math.floor(h);
+    };
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -162,7 +174,20 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
       }
 
       const maxCells = rows * cols;
-      const needed = maxCells * 2;
+      if (cellSeed.length !== maxCells) {
+        cellFall = new Float32Array(maxCells);
+        cellVel = new Float32Array(maxCells);
+        cellWait = new Float32Array(maxCells);
+        cellSeed = new Float32Array(maxCells);
+        for (let r = 0; r < rows; r++) {
+          const rowBase = r * cols;
+          for (let c = 0; c < cols; c++) {
+            cellSeed[rowBase + c] = hashCell(r, c);
+          }
+        }
+      }
+
+      const needed = maxCells * 3;
       if (bucketCoords[0].length < needed) {
         bucketCoords = Array.from({ length: QUOTE_ALPHA_BUCKETS }, () => new Int16Array(needed));
       }
@@ -171,20 +196,23 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
     const drawFrame = (dt: number) => {
       if (width <= 0 || height <= 0) return;
 
-      // Exponential pointer damping for smooth cursor spotlight
-      const damp = 1 - Math.exp(-7.5 * dt);
+      // Responsive pointer tracking for crisp fracture trail + smooth intensity decay
+      const posDamp = 1 - Math.exp(-20 * dt);
+      const fadeDamp = 1 - Math.exp(-8.5 * dt);
       const p = pointerRef.current;
-      p.x += (p.targetX - p.x) * damp;
-      p.y += (p.targetY - p.y) * damp;
-      p.intensity += (p.targetIntensity - p.intensity) * damp;
+      p.x += (p.targetX - p.x) * posDamp;
+      p.y += (p.targetY - p.y) * posDamp;
+      p.intensity += (p.targetIntensity - p.intensity) * fadeDamp;
 
       ctx.clearRect(0, 0, width, height);
       bucketCounts.fill(0);
 
-      const hasSpotlight = p.intensity > 0.005 && !reducedMotion;
+      const hasPointer = p.intensity > 0.005 && !reducedMotion;
+      const canCrumble = p.targetIntensity > 0.5 && p.intensity > 0.12 && !reducedMotion;
       const px = p.x * width;
       const py = p.y * height;
       const phaseShift = elapsed * 0.95;
+      const velDecay = Math.exp(-10 * dt);
 
       for (let r = 0; r < rows; r++) {
         const edgeFade = rowEdgeFade[r];
@@ -193,32 +221,85 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
         const y = r * step;
         const dy = y + boxSize * 0.5 - py;
         const dySq = dy * dy;
-        const rowCheckSpot = hasSpotlight && dySq < spotlightRadiusSq;
+        const rowCheckSpot = hasPointer && dySq < spotlightRadiusSq;
+        const rowCheckCrumble = canCrumble && dySq < crumbleRadiusSq;
         const diagRow = rowDiag[r];
+        const rowBase = r * cols;
 
         for (let c = 0; c < cols; c++) {
           const x = c * step;
+          const idx = rowBase + c;
+          const seed = cellSeed[idx];
           const diag = colDiag[c] + diagRow;
           const wave = Math.pow(0.5 + 0.5 * Math.sin(diag * 6.4 - phaseShift), 2.2);
 
           let pointerGlow = 0;
+          let inCrumbleZone = false;
+
           if (rowCheckSpot) {
             const dx = x + boxSize * 0.5 - px;
             const distSq = dx * dx + dySq;
             if (distSq < spotlightRadiusSq) {
-              pointerGlow = (1 - Math.sqrt(distSq) / spotlightRadius) * p.intensity;
+              const dist = Math.sqrt(distSq);
+              pointerGlow = (1 - dist / spotlightRadius) * p.intensity;
+
+              if (rowCheckCrumble && distSq < crumbleRadiusSq) {
+                const proximity = 1 - dist / crumbleRadius;
+                if (proximity * 1.15 - seed * 0.24 > 0.08) {
+                  inCrumbleZone = true;
+                  cellVel[idx] = Math.min(4.6, cellVel[idx] + (6.8 + proximity * 9.2) * dt);
+                  cellFall[idx] = Math.min(1, cellFall[idx] + cellVel[idx] * dt);
+                  cellWait[idx] = 0.24 + seed * 0.36;
+                }
+              }
             }
           }
 
-          const alpha = (0.014 + wave * 0.048 + pointerGlow * 0.13) * edgeFade;
+          if (!inCrumbleZone) {
+            if (cellWait[idx] > 0) {
+              cellWait[idx] = Math.max(0, cellWait[idx] - dt);
+            } else if (cellFall[idx] > 0) {
+              cellFall[idx] = Math.max(0, cellFall[idx] - (1.28 + seed * 0.62) * dt);
+              cellVel[idx] *= velDecay;
+            }
+          }
+
+          const fall = cellFall[idx];
+          if (fall >= 0.985) continue;
+
+          let drawX = x;
+          let drawY = y;
+          let drawSize = boxSize;
+          let fractureEdgeBoost = 0;
+          let fallAlphaFactor = 1;
+
+          if (fall > 0.002) {
+            const easeFall = fall * fall;
+            const dropY = easeFall * (34 + seed * 22);
+            const driftX = easeFall * (seed - 0.5) * 16;
+            const scale = Math.max(0.15, 1 - fall * 0.85);
+            drawSize = Math.max(1, Math.round(boxSize * scale));
+            const halfOffset = (boxSize - drawSize) * 0.5;
+            drawX = Math.round(x + driftX + halfOffset);
+            drawY = Math.round(y + dropY + halfOffset);
+            // Highlight squares right at the crumbling rim before fading away
+            fractureEdgeBoost = fall < 0.45 ? (1 - fall / 0.45) * 0.075 : 0;
+            fallAlphaFactor = 1 - fall;
+          }
+
+          const alpha =
+            (0.014 + wave * 0.048 + pointerGlow * 0.11 + fractureEdgeBoost) *
+            edgeFade *
+            fallAlphaFactor;
           if (alpha < 0.01) continue;
 
           const norm = Math.max(0, Math.min(1, (alpha - QUOTE_ALPHA_MIN) / QUOTE_ALPHA_SPAN));
           const bucket = Math.round(norm * (QUOTE_ALPHA_BUCKETS - 1));
-          const writePos = bucketCounts[bucket] * 2;
+          const writePos = bucketCounts[bucket] * 3;
           const coords = bucketCoords[bucket];
-          coords[writePos] = x;
-          coords[writePos + 1] = y;
+          coords[writePos] = drawX;
+          coords[writePos + 1] = drawY;
+          coords[writePos + 2] = drawSize;
           bucketCounts[bucket] += 1;
         }
       }
@@ -230,8 +311,9 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
         ctx.fillStyle = QUOTE_PALETTE[b];
         ctx.beginPath();
         for (let i = 0; i < count; i++) {
-          const base = i * 2;
-          ctx.rect(coords[base], coords[base + 1], boxSize, boxSize);
+          const base = i * 3;
+          const sz = coords[base + 2];
+          ctx.rect(coords[base], coords[base + 1], sz, sz);
         }
         ctx.fill();
       }
