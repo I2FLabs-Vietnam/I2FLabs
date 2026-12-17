@@ -18,7 +18,7 @@ export interface TeamMember {
 export const teamMembers: TeamMember[] = [
   {
     name: "Hai Nguyen",
-    role: "Founder & Lab Director",
+    role: "Founder & Lab Director, HCM",
     bio: "Pioneering deterministic agentic kernels, distributed memory graphs, and high-performance neural runtimes.",
     image:
       "https://res.cloudinary.com/piperflow-cloud/image/upload/v1797395325/Ch%C3%A2n_dung_%C4%91i%E1%BB%87n_%E1%BA%A3nh_tr%C3%AAn_n%E1%BB%81n_%C4%91%E1%BB%8F_th%E1%BA%ABm_1_glvmc5.png",
@@ -44,7 +44,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "Anh Tuan",
-    role: "Innovation Researcher",
+    role: "Site Director, Hanoi",
     bio: "Architecting resilient native execution environments, memory virtualization, and low-latency agent coordination.",
     image:
       "https://res.cloudinary.com/piperflow-cloud/image/upload/q_auto/f_auto/v1775354481/ba388676-ab37-403e-b8f8-bc6ed1bacf52_vcl1qm.jpg",
