@@ -24,7 +24,7 @@
       ]
     },
     {
-      "source": "/hfold-v3\\.[a-f0-9]+\\.hfold",
+      "source": "/hfold-v3.:hash.hfold",
       "headers": [
         {
           "key": "Content-Type",
