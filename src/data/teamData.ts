@@ -18,7 +18,7 @@ export interface TeamMember {
 export const teamMembers: TeamMember[] = [
   {
     name: "Hai Nguyen",
-    role: "Founder & Lab Director, HCM",
+    role: "Founder & Lab Director",
     bio: "Pioneering deterministic agentic kernels, distributed memory graphs, and high-performance neural runtimes.",
     image:
       "https://res.cloudinary.com/piperflow-cloud/image/upload/v1797395325/Ch%C3%A2n_dung_%C4%91i%E1%BB%87n_%E1%BA%A3nh_tr%C3%AAn_n%E1%BB%81n_%C4%91%E1%BB%8F_th%E1%BA%ABm_1_glvmc5.png",
@@ -31,7 +31,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "Chau Quoc Alin",
-    role: "Co-Founder, HCM",
+    role: "Co-Founder",
     bio: "Engineering high-throughput asynchronous backends, fault-tolerant consensus meshes, and local-first runtimes.",
     image:
       "https://res.cloudinary.com/piperflow-cloud/image/upload/q_auto/f_auto/w_800/v1758989702/z7057383029458_90f9d1aba63c10c29f47a18a6ecd032a_xxfmqn.jpg",
@@ -44,7 +44,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "Anh Tuan",
-    role: "Site Director, Hanoi",
+    role: "Site Director",
     bio: "Architecting resilient native execution environments, memory virtualization, and low-latency agent coordination.",
     image:
       "https://res.cloudinary.com/piperflow-cloud/image/upload/q_auto/f_auto/v1775354481/ba388676-ab37-403e-b8f8-bc6ed1bacf52_vcl1qm.jpg",
@@ -57,7 +57,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "Hao Pham",
-    role: "Innovation Researcher, HCM",
+    role: "Innovation Researcher",
     bio: "Designing real-time data pipelines, formal telemetry streaming, and automated evaluation harnesses.",
     image:
       "https://res.cloudinary.com/piperflow-cloud/image/upload/q_auto/f_auto/v1775360056/4a2d4ff9-8c52-4abb-a8cf-e7b4a69aa637_rbarfn.jpg",
@@ -70,7 +70,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "Kiet Vu",
-    role: "Innovation Researcher, HCM",
+    role: "Innovation Researcher",
     bio: "Building end-to-end full-stack web applications, responsive interactive interfaces, scalable APIs, and production cloud services.",
     image:
       "https://res.cloudinary.com/piperflow-cloud/image/upload/v1797501229/Kietvpt_AI_Gen_-_Ki%E1%BB%87t_V%C5%A9_1_u1rewg.png",
@@ -83,7 +83,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "Viet Pham",
-    role: "Innovation Researcher, Da Nang",
+    role: "Innovation Researcher",
     bio: "Conducting offensive security research, adversarial red-teaming, exploit analysis, and zero-trust runtime hardening.",
     image:
       "https://res.cloudinary.com/piperflow-cloud/image/upload/v1797500545/45cccdd1-432a-4153-89b4-af4a16147369_dov07n.jpg",
