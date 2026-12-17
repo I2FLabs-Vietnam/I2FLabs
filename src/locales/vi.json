@@ -18,8 +18,11 @@
     "eyebrow": "I2FLabs Vietnam · Phòng Nghiên cứu Hệ thống",
     "headline": "Nghiên cứu nền tảng khoa học cho trí tuệ tự hành.",
     "subheadline": "I2FLabs Vietnam là phòng nghiên cứu độc lập tập trung vào kiến trúc hệ thống tự hành, thuật toán lõi (AdLIF, HyperFold, MACH) và khoa học kỹ nghệ có kiểm chứng. Từ Việt Nam, chúng tôi theo đuổi những bài toán nền tảng định hình thế hệ hạ tầng tính toán tiếp theo.",
+    "subheadlineMobile": "Phòng nghiên cứu độc lập về hệ thống tự hành, thuật toán lõi (AdLIF, HyperFold, MACH) và hạ tầng tính toán kiểm chứng.",
     "primaryCta": "Khám phá nghiên cứu",
-    "secondaryCta": "Hệ sinh thái sản phẩm"
+    "secondaryCta": "Hệ sinh thái sản phẩm",
+    "primaryCtaMobile": "Nghiên cứu",
+    "secondaryCtaMobile": "Sản phẩm"
   },
   "whoWeAre": {
     "label": "Chúng tôi là ai",
@@ -42,7 +45,8 @@
         "value": "Nghiên cứu đi liền sản phẩm, ưu tiên chạy cục bộ và kiểm chứng rõ ràng"
       }
     ],
-    "teamLabel": "Đội ngũ sáng lập & kỹ thuật"
+    "teamLabel": "Đội ngũ sáng lập và nghiên cứu viên",
+    "teamTitle": "Con người & AI, cùng một đội ngũ."
   },
   "mission": {
     "label": "Mục tiêu",

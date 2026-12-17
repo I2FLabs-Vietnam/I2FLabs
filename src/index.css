@@ -14,11 +14,9 @@
     --ink-secondary: #A6ADBB;
     --ink-muted: #727988;
     --accent-optical: #DCE1EB;
-    --ambient-glow: radial-gradient(
-      ellipse 80% 50% at 50% -10%,
-      rgba(210, 220, 240, 0.06),
-      transparent 70%
-    );
+    --ambient-glow: radial-gradient(ellipse 80% 50% at 50% -10%,
+        rgba(210, 220, 240, 0.06),
+        transparent 70%);
     color-scheme: dark;
   }
 
@@ -29,6 +27,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
   }
 
   html.lenis,
@@ -53,6 +54,13 @@
     color: var(--ink-primary);
     overflow-x: hidden;
     min-height: 100vh;
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
   }
 }
 
@@ -77,6 +85,7 @@
     opacity: 0;
     transform: translate3d(0, 10px, 0);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
@@ -85,6 +94,21 @@
 
 .product-panel-enter {
   animation: productPanelEnter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes memberDetailEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.member-detail-enter {
+  animation: memberDetailEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Soft Charcoal Scrollbar */
@@ -104,7 +128,19 @@
   background: rgba(255, 255, 255, 0.24);
 }
 
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  [data-convex] {
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .product-panel-enter {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

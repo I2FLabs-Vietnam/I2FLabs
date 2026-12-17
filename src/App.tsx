@@ -23,14 +23,16 @@ export default function App() {
   const lenisRef = useRef<Lenis | null>(null);
   const scrollProgressRef = useRef<number>(0);
 
-  // Sync Lenis smooth vertical scroll + page-wide 3D convex screen curve
+  // Sync Lenis smooth vertical scroll + page-wide 3D convex screen curve (Desktop fine-pointer only; native scroll on mobile/touch)
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
+    const isMobileOrTouch = window.matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)').matches;
+    if (prefersReduced || isMobileOrTouch) {
       const onNativeScroll = () => {
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         scrollProgressRef.current = window.scrollY / max;
       };
+      onNativeScroll();
       window.addEventListener('scroll', onNativeScroll, { passive: true });
       return () => window.removeEventListener('scroll', onNativeScroll);
     }
@@ -235,31 +237,32 @@ export default function App() {
     };
   }, [i18n]);
 
-  // Subtle editorial fade-in on scroll
+  // Subtle editorial fade-in on scroll (Desktop fine-pointer only; mobile shows content immediately without swipe animation)
   useGSAP(
     () => {
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReduced) return;
-
-      const blocks = gsap.utils.toArray<HTMLElement>('.reveal-block');
-      blocks.forEach((block) => {
-        gsap.fromTo(
-          block,
-          { opacity: 0, y: 20 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            force3D: true,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: block,
-              start: 'top 88%',
-              once: true,
-            },
-          }
-        );
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference)', () => {
+        const blocks = gsap.utils.toArray<HTMLElement>('.reveal-block');
+        blocks.forEach((block) => {
+          gsap.fromTo(
+            block,
+            { opacity: 0, y: 20 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              force3D: true,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: block,
+                start: 'top 88%',
+                once: true,
+              },
+            }
+          );
+        });
       });
+      return () => mm.revert();
     },
     { scope: rootRef }
   );
@@ -287,14 +290,14 @@ export default function App() {
     <div ref={rootRef} className="min-h-screen bg-canvas text-ink-primary font-sans relative overflow-x-clip">
       <div
         aria-hidden="true"
-        className="fixed inset-x-0 top-0 h-20 pointer-events-none z-20"
+        className="hidden md:block fixed inset-x-0 top-0 h-20 pointer-events-none z-20"
         style={{
           background: 'linear-gradient(180deg, rgba(11,12,15,0.52) 0%, rgba(11,12,15,0) 100%)',
         }}
       />
       <div
         aria-hidden="true"
-        className="fixed inset-x-0 bottom-0 h-28 pointer-events-none z-20"
+        className="hidden md:block fixed inset-x-0 bottom-0 h-28 pointer-events-none z-20"
         style={{
           background: 'linear-gradient(0deg, rgba(11,12,15,0.62) 0%, rgba(11,12,15,0) 100%)',
         }}

@@ -201,9 +201,20 @@ export async function readHfoldSlice<T = unknown>(sliceId: string): Promise<T> {
 /**
  * Load a single locale dictionary (`locale:vi` / `locale:en`) via HyperFold (~3-4 KB Range 206),
  * falling back transparently to lazy dynamic-import chunks if offline/unsupported.
+ * In Vite dev mode, bypasses the packed `.hfold` archive so edits to `src/locales/*.json`
+ * reflect immediately without stale archive or Service Worker caching.
  */
 export async function loadLocaleBundle(lang: SupportedLang): Promise<Record<string, unknown>> {
   const normalized: SupportedLang = lang === 'en' ? 'en' : 'vi';
+
+  if (import.meta.env.DEV) {
+    const mod =
+      normalized === 'en'
+        ? await import('../locales/en.json')
+        : await import('../locales/vi.json');
+    return (mod.default ?? mod) as Record<string, unknown>;
+  }
+
   const sliceKey = `locale:${normalized}`;
   if (decodedCache.has(sliceKey)) {
     return decodedCache.get(sliceKey) as Record<string, unknown>;
@@ -223,7 +234,7 @@ export async function loadLocaleBundle(lang: SupportedLang): Promise<Record<stri
 }
 
 export function prewarmLocale(lang: SupportedLang): void {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || import.meta.env.DEV) return;
   const normalized: SupportedLang = lang === 'en' ? 'en' : 'vi';
   const sliceKey = `locale:${normalized}`;
   if (decodedCache.has(sliceKey)) return;
@@ -233,9 +244,35 @@ export function prewarmLocale(lang: SupportedLang): void {
 /**
  * Register the Range-aware HyperFold Service Worker (/hfold-sw.js) strictly after idle
  * so cold first-paint, LCP, and Lighthouse TBT remain untouched.
+ * In Vite dev mode, proactively unregisters any previously installed HyperFold SW and clears
+ * its CacheStorage so localhost never serves stale `.hfold` locale/asset slices.
  */
 export function registerHfoldServiceWorker(): void {
   if (swRegistered || typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
+
+  if (import.meta.env.DEV) {
+    swRegistered = true;
+    void navigator.serviceWorker
+      .getRegistrations()
+      .then((regs) =>
+        Promise.all(
+          regs
+            .filter((reg) => reg.active?.scriptURL.includes('hfold-sw.js') || reg.waiting?.scriptURL.includes('hfold-sw.js'))
+            .map((reg) => reg.unregister())
+        )
+      )
+      .catch(() => {});
+    if ('caches' in window) {
+      void caches
+        .keys()
+        .then((keys) =>
+          Promise.all(keys.filter((k) => k.startsWith('i2flabs-hfold-')).map((k) => caches.delete(k)))
+        )
+        .catch(() => {});
+    }
+    return;
+  }
+
   const isAuditBot =
     typeof navigator !== 'undefined' &&
     (/Lighthouse|HeadlessChrome|Google-InspectionTool|PTST|Chrome-Lighthouse|PageSpeed/i.test(

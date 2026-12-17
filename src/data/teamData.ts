@@ -44,7 +44,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "Anh Tuan",
-    role: "Member Researcher",
+    role: "Innovation Researcher",
     bio: "Architecting resilient native execution environments, memory virtualization, and low-latency agent coordination.",
     image:
       "https://res.cloudinary.com/piperflow-cloud/image/upload/q_auto/f_auto/v1775354481/ba388676-ab37-403e-b8f8-bc6ed1bacf52_vcl1qm.jpg",
@@ -57,7 +57,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "Hao Pham",
-    role: "Member Researcher",
+    role: "Innovation Researcher",
     bio: "Designing real-time data pipelines, formal telemetry streaming, and automated evaluation harnesses.",
     image:
       "https://res.cloudinary.com/piperflow-cloud/image/upload/q_auto/f_auto/v1775360056/4a2d4ff9-8c52-4abb-a8cf-e7b4a69aa637_rbarfn.jpg",
@@ -67,6 +67,32 @@ export const teamMembers: TeamMember[] = [
       email: "phamdaihao.dev@gmail.com",
     },
     specialties: ["BACKEND_INFRA", "PIPELINES", "INTEGRATION", "NODE"],
+  },
+  {
+    name: "Kiet Vu",
+    role: "Innovation Researcher",
+    bio: "Building end-to-end full-stack web applications, responsive interactive interfaces, scalable APIs, and production cloud services.",
+    image:
+      "https://res.cloudinary.com/piperflow-cloud/image/upload/v1797501229/Kietvpt_AI_Gen_-_Ki%E1%BB%87t_V%C5%A9_1_u1rewg.png",
+    social: {
+      github: "https://github.com/Kietvpt",
+      facebook: "https://www.facebook.com/koozu0909/",
+      email: "kiet.vpt@gmail.com",
+    },
+    specialties: ["FULL_STACK", "TYPESCRIPT", "REACT", "NODE", "SYSTEM_DESIGN"],
+  },
+  {
+    name: "Viet Pham",
+    role: "Innovation Researcher",
+    bio: "Conducting offensive security research, adversarial red-teaming, exploit analysis, and zero-trust runtime hardening.",
+    image:
+      "https://res.cloudinary.com/piperflow-cloud/image/upload/v1797500545/45cccdd1-432a-4153-89b4-af4a16147369_dov07n.jpg",
+    social: {
+      github: "https://github.com/Kietvpt",
+      facebook: "https://www.facebook.com/zanderdev18/",
+      email: "",
+    },
+    specialties: ["RED_TEAM", "OFFENSIVE_SEC", "EXPLOIT_DEV", "PENTEST", "ZERO_TRUST"],
   },
   {
     name: "An",

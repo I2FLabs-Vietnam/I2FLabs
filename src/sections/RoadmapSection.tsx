@@ -22,7 +22,7 @@ export default function RoadmapSection() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      mm.add('(min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference)', () => {
         gsap.fromTo(
           '.roadmap-head-reveal',
           { opacity: 0, x: -18 },
@@ -82,54 +82,54 @@ export default function RoadmapSection() {
   );
 
   return (
-    <section ref={sectionRef} id="roadmap" className="bg-subtle py-32 sm:py-40">
-      <div className="max-w-[1200px] mx-auto px-6 sm:px-10">
+    <section ref={sectionRef} id="roadmap" className="bg-subtle py-14 sm:py-28 lg:py-40">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-10">
         {/* Asymmetric Split: Sticky Intro Left + Minimal Vertical Timeline Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <div className="roadmap-head-reveal">
-              <div data-convex="subtle" className="will-change-transform">
-                <p className="text-sm font-medium text-ink-secondary mb-4">{t('roadmap.label')}</p>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.025em] leading-[1.14] text-ink-primary">
+              <div data-convex="subtle" className="md:will-change-transform">
+                <p className="text-xs sm:text-sm font-medium text-ink-secondary mb-2.5 sm:mb-4">{t('roadmap.label')}</p>
+                <h2 className="font-display text-2xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.025em] leading-[1.16] sm:leading-[1.14] text-ink-primary">
                   {t('roadmap.title')}
                 </h2>
               </div>
             </div>
           </div>
 
-          {/* Vertical Minimal Timeline (1px left track + animated progress spine) */}
+          {/* Vertical Minimal Timeline (1px left track + animated progress spine on desktop) */}
           <div
             ref={trackRef}
-            className="lg:col-span-7 relative pl-8 sm:pl-10 border-l border-hairline space-y-14"
+            className="lg:col-span-7 relative pl-6 sm:pl-10 border-l border-hairline space-y-8 sm:space-y-14"
           >
             <div
               aria-hidden="true"
-              className="roadmap-spine-progress absolute -left-px top-0 bottom-0 w-px bg-ink-primary/45 origin-top"
+              className="roadmap-spine-progress hidden md:block absolute -left-px top-0 bottom-0 w-px bg-ink-primary/45 origin-top"
             />
             {Array.isArray(milestones) &&
               milestones.map((m, idx) => {
                 const isCurrent = idx === 1;
                 return (
                   <div key={m.year} className="roadmap-item-reveal relative">
-                    <div data-convex className="will-change-transform">
+                    <div data-convex className="md:will-change-transform">
                       <span
-                        className={`absolute -left-[37px] sm:-left-[45px] top-2.5 w-2 h-2 rounded-full ${
+                        className={`absolute -left-[29px] sm:-left-[45px] top-2 sm:top-2.5 w-2 h-2 rounded-full ${
                           isCurrent ? 'bg-ink-primary' : 'bg-subtle border border-ink-muted'
                         }`}
                       />
 
-                      <div className="flex items-baseline gap-4">
-                        <span className="font-display text-3xl sm:text-4xl font-light tracking-[-0.03em] text-ink-primary tabular-nums">
+                      <div className="flex items-baseline gap-3 sm:gap-4">
+                        <span className="font-display text-2xl sm:text-4xl font-light tracking-[-0.03em] text-ink-primary tabular-nums">
                           {m.year}
                         </span>
-                        <span className="text-sm text-ink-secondary">{m.status}</span>
+                        <span className="text-xs sm:text-sm text-ink-secondary">{m.status}</span>
                       </div>
 
-                      <h3 className="mt-3 font-display text-xl font-normal text-ink-primary">
+                      <h3 className="mt-2 sm:mt-3 font-display text-lg sm:text-xl font-normal text-ink-primary">
                         {m.title}
                       </h3>
 
-                      <p className="mt-2.5 text-sm sm:text-base text-ink-secondary leading-[1.72] max-w-[52ch]">
+                      <p className="mt-2 sm:mt-2.5 text-sm sm:text-base text-ink-secondary leading-[1.65] sm:leading-[1.72] max-w-[52ch]">
                         {m.description}
                       </p>
                     </div>

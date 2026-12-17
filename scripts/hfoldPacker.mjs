@@ -186,6 +186,12 @@ export function hfoldSitePackerPlugin(projectRoot) {
       devArchive = buildI2FLabsHfoldArchive(projectRoot);
     },
     configureServer(server) {
+      const localesDir = path.resolve(projectRoot, 'src/locales');
+      server.watcher.on('change', (changedPath) => {
+        if (path.resolve(changedPath).startsWith(localesDir)) {
+          devArchive = null;
+        }
+      });
       server.middlewares.use('/i2flabs.hfold', (req, res, next) => {
         if (req.method !== 'GET' && req.method !== 'HEAD') return next();
         serveHfoldWithRanges(getDevArchive().buffer, req, res);

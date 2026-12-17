@@ -186,7 +186,7 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      mm.add('(min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference)', () => {
         if (!quoteRef.current) return;
 
         gsap.fromTo(
@@ -770,6 +770,7 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
   }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType === 'touch') return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const cached = cachedRectRef.current;
@@ -809,17 +810,17 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
       <div
         ref={quoteRef}
         data-convex
-        className="relative z-10 max-w-[1160px] mx-auto px-6 sm:px-10 py-36 sm:py-48 lg:py-56 will-change-transform"
+        className="relative z-10 max-w-[1160px] mx-auto px-4 sm:px-10 py-16 sm:py-36 lg:py-56 md:will-change-transform"
       >
         <blockquote className="flex flex-col">
           <div className="closing-quote-left self-start max-w-4xl">
             <span
               aria-hidden="true"
-              className="block font-display text-6xl sm:text-7xl leading-[0.6] text-ink-primary/[0.08] select-none mb-4"
+              className="block font-display text-4xl sm:text-7xl leading-[0.6] text-ink-primary/[0.08] select-none mb-2 sm:mb-4"
             >
               &ldquo;
             </span>
-            <p className="font-display text-3xl sm:text-5xl lg:text-[58px] xl:text-[66px] font-normal tracking-[-0.035em] leading-[1.08] text-ink-primary/80">
+            <p className="font-display text-2xl sm:text-5xl lg:text-[58px] xl:text-[66px] font-normal tracking-[-0.03em] sm:tracking-[-0.035em] leading-[1.15] sm:leading-[1.08] text-ink-primary/80">
               {t('closingQuote.lead')
                 .split(/(2035)/)
                 .map((part, idx) =>
@@ -834,14 +835,14 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
             </p>
           </div>
 
-          <p className="closing-quote-right self-end text-right mt-3 sm:mt-5 lg:mt-6 max-w-4xl font-display text-3xl sm:text-5xl lg:text-[58px] xl:text-[66px] font-normal tracking-[-0.035em] leading-[1.08] text-ink-primary">
+          <p className="closing-quote-right self-end text-right mt-2.5 sm:mt-5 lg:mt-6 max-w-4xl font-display text-2xl sm:text-5xl lg:text-[58px] xl:text-[66px] font-normal tracking-[-0.03em] sm:tracking-[-0.035em] leading-[1.15] sm:leading-[1.08] text-ink-primary">
             {t('closingQuote.punch')}
           </p>
         </blockquote>
 
         {/* Brand Sign-off: Clean Text Only */}
-        <div className="closing-quote-sign mt-10 sm:mt-14 flex justify-end">
-          <span className="font-display text-sm sm:text-[15px] tracking-[0.02em] text-ink-secondary">
+        <div className="closing-quote-sign mt-6 sm:mt-14 flex justify-end">
+          <span className="font-display text-xs sm:text-[15px] tracking-[0.02em] text-ink-secondary">
             <span className="font-medium text-ink-primary">I2FLabs</span>{' '}
             <span className="font-light text-ink-secondary">
               Viet Nam - Innovation To Future
@@ -850,9 +851,12 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
         </div>
       </div>
 
-      {/* Minimal 1-Line Human Footer */}
+      {/* Minimal 1-Line Human Footer (safe-area aware above bottom bar) */}
       <footer className="relative z-10 border-t border-hairline">
-        <div className="max-w-[1200px] mx-auto px-6 sm:px-10 pt-8 pb-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
+        <div
+          className="max-w-[1200px] mx-auto px-4 sm:px-10 pt-6 sm:pt-8 pb-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-xs text-ink-muted"
+          style={{ paddingBottom: 'calc(5rem + env(safe-area-inset-bottom, 0px))' }}
+        >
           <p>
             &copy; {new Date().getFullYear()} {t('footer.copyright')}
           </p>
@@ -861,7 +865,7 @@ export default function ClosingQuoteSection({ onBackToTop }: ClosingQuoteSection
             <button
               type="button"
               onClick={onBackToTop}
-              className="hover:text-ink-primary transition-colors inline-flex items-center gap-1"
+              className="min-h-[40px] hover:text-ink-primary active:opacity-75 transition-colors inline-flex items-center gap-1"
             >
               <span>{t('footer.backToTop')}</span>
               <ArrowUp className="w-3.5 h-3.5" strokeWidth={1.5} />

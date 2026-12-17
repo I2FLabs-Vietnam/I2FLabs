@@ -18,8 +18,11 @@
     "eyebrow": "I2FLabs Vietnam · Systems Research Lab",
     "headline": "Advancing the scientific foundations of autonomous intelligence systems.",
     "subheadline": "I2FLabs Vietnam is an independent research lab advancing autonomous systems architecture, core algorithms (AdLIF, HyperFold, MACH), and verifiable systems engineering. From Vietnam, we pursue foundational questions that shape the next generation of computing infrastructure.",
+    "subheadlineMobile": "Independent research lab advancing autonomous systems, core algorithms (AdLIF, HyperFold, MACH), and verifiable computing.",
     "primaryCta": "Explore Research",
-    "secondaryCta": "Explore Ecosystem"
+    "secondaryCta": "Explore Ecosystem",
+    "primaryCtaMobile": "Research",
+    "secondaryCtaMobile": "Ecosystem"
   },
   "whoWeAre": {
     "label": "Who we are",
@@ -42,7 +45,8 @@
         "value": "Research tied to shipping, local-first execution, and clear verification"
       }
     ],
-    "teamLabel": "Founding & engineering team"
+    "teamLabel": "Founding & research team",
+    "teamTitle": "Humans & AI, working as one team."
   },
   "mission": {
     "label": "Mission",

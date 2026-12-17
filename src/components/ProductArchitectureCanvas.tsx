@@ -4,6 +4,7 @@ interface ProductArchitectureCanvasProps {
   activeIndex: number;
   totalLayers: number;
   onSelectLayer?: (index: number) => void;
+  className?: string;
 }
 
 // Deterministic Fibonacci sphere sample points (computed once, zero GC churn)
@@ -21,6 +22,7 @@ export default function ProductArchitectureCanvas({
   activeIndex,
   totalLayers,
   onSelectLayer,
+  className,
 }: ProductArchitectureCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const activeIdxRef = useRef(activeIndex);
@@ -495,7 +497,7 @@ export default function ProductArchitectureCanvas({
         }
       }}
       aria-label="5-layer ecosystem architecture diagram"
-      className="w-full h-[260px] sm:h-[320px] cursor-pointer touch-pan-y select-none"
+      className={className ?? 'w-full h-[260px] sm:h-[320px] cursor-pointer touch-pan-y select-none'}
     />
   );
 }
