@@ -3,7 +3,7 @@
     "aevos": {
       "command": "node",
       "args": [
-        "C:/Users/VATC/AppData/Local/Programs/Aevum-OS/resources/app.asar.unpacked/dist/mcp/sse_proxy.js",
+        "D:/I2FLabs Vietnam/Aevum-OS/dist/mcp/sse_proxy.js",
         "http://127.0.0.1:3344/sse"
       ]
     }

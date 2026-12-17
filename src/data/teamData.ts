@@ -88,7 +88,7 @@ export const teamMembers: TeamMember[] = [
     image:
       "https://res.cloudinary.com/piperflow-cloud/image/upload/v1797500545/45cccdd1-432a-4153-89b4-af4a16147369_dov07n.jpg",
     social: {
-      github: "https://github.com/Kietvpt",
+      github: "https://github.com/quocvietpham185",
       facebook: "https://www.facebook.com/zanderdev18/",
       email: "",
     },
