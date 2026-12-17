@@ -4,10 +4,10 @@
  *   directly from RAM via DecompressionStream('deflate-raw').
  * - Never intercepts /api/*, OAuth callbacks, or HTML navigation routes.
  */
-const HFOLD_CACHE = 'i2flabs-hfold-v2';
+const HFOLD_CACHE = 'i2flabs-hfold-v3';
 const HFOLD_HEADER_BYTES = 24;
-const HFOLD_PATH_RE = /^\/i2flabs(?:\.[a-f0-9]+)?\.hfold$/i;
-const DEFAULT_HFOLD_URL = '/i2flabs.hfold';
+const HFOLD_PATH_RE = /^\/hfold-v3(?:\.[a-f0-9]+)?\.hfold$/i;
+const DEFAULT_HFOLD_URL = '';
 
 let activeHfoldUrl = DEFAULT_HFOLD_URL;
 let vfsBuffer = null;
@@ -74,7 +74,10 @@ function parseAssetIndex(bytes) {
 }
 
 async function ensureVfsFromCache(requestPath) {
-  if (vfsBuffer && (!requestPath || !activeHfoldUrl || activeHfoldUrl === requestPath)) {
+  if (vfsBuffer && requestPath && activeHfoldUrl === requestPath) {
+    return vfsBuffer;
+  }
+  if (vfsBuffer && !requestPath && activeHfoldUrl) {
     return vfsBuffer;
   }
   if (vfsLoadPromise) return vfsLoadPromise;
@@ -84,7 +87,9 @@ async function ensureVfsFromCache(requestPath) {
       const cache = await caches.open(HFOLD_CACHE);
       let cached = requestPath ? await cache.match(requestPath) : null;
       let resolvedUrl = requestPath;
-      if (!cached) {
+      // Only scan cache keys when no explicit versioned archive URL was requested.
+      // Never serve an older hashed archive in place of a newer versioned requestPath.
+      if (!cached && !requestPath) {
         const keys = await cache.keys();
         for (const req of keys) {
           const p = new URL(req.url).pathname;

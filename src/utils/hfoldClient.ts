@@ -17,7 +17,7 @@ interface HfoldSliceMeta {
   mime?: string;
 }
 
-const HFOLD_URL = '/i2flabs.hfold';
+const HFOLD_URL = typeof __HFOLD_URL__ !== 'undefined' ? __HFOLD_URL__ : '/hfold-v3.hfold';
 const HFOLD_HEADER_BYTES = 24;
 const INITIAL_MOUNT_BYTES = 8192; // Single 1-RTT mount covering header + JSON directory
 

@@ -170,8 +170,22 @@ function serveHfoldWithRanges(archive, req, res) {
   res.end(archive);
 }
 
+function computeHfoldSourceHash(projectRoot) {
+  const chunks = [];
+  for (const slice of collectLocaleSlices(projectRoot)) {
+    chunks.push(Buffer.from(slice.id, 'utf8'), slice.rawBuf);
+  }
+  for (const slice of collectPublicAssetSlices(projectRoot)) {
+    chunks.push(Buffer.from(slice.id, 'utf8'), slice.rawBuf);
+  }
+  return fnv1aHex(Buffer.concat(chunks));
+}
+
 export function hfoldSitePackerPlugin(projectRoot) {
   let devArchive = null;
+  const sourceHash = computeHfoldSourceHash(projectRoot);
+  const hfoldFileName = `hfold-v3.${sourceHash}.hfold`;
+  const hfoldUrl = `/${hfoldFileName}`;
 
   const getDevArchive = () => {
     if (!devArchive) {
@@ -182,6 +196,13 @@ export function hfoldSitePackerPlugin(projectRoot) {
 
   return {
     name: 'i2flabs-hfold-site-packer',
+    config() {
+      return {
+        define: {
+          __HFOLD_URL__: JSON.stringify(hfoldUrl),
+        },
+      };
+    },
     buildStart() {
       devArchive = buildI2FLabsHfoldArchive(projectRoot);
     },
@@ -192,14 +213,14 @@ export function hfoldSitePackerPlugin(projectRoot) {
           devArchive = null;
         }
       });
-      server.middlewares.use('/i2flabs.hfold', (req, res, next) => {
+      server.middlewares.use(hfoldUrl, (req, res, next) => {
         if (req.method !== 'GET' && req.method !== 'HEAD') return next();
         serveHfoldWithRanges(getDevArchive().buffer, req, res);
       });
     },
     configurePreviewServer(server) {
-      const distFile = path.resolve(projectRoot, 'dist/i2flabs.hfold');
-      server.middlewares.use('/i2flabs.hfold', (req, res, next) => {
+      const distFile = path.resolve(projectRoot, 'dist', hfoldFileName);
+      server.middlewares.use(hfoldUrl, (req, res, next) => {
         if (req.method !== 'GET' && req.method !== 'HEAD') return next();
         if (!fs.existsSync(distFile)) return next();
         serveHfoldWithRanges(fs.readFileSync(distFile), req, res);
@@ -220,13 +241,13 @@ export function hfoldSitePackerPlugin(projectRoot) {
       const built = buildI2FLabsHfoldArchive(projectRoot, chunkAssets);
       this.emitFile({
         type: 'asset',
-        fileName: 'i2flabs.hfold',
+        fileName: hfoldFileName,
         source: built.buffer,
       });
 
       const savedPct = ((1 - built.buffer.length / Math.max(1, built.totalRawBytes)) * 100).toFixed(1);
       console.log(
-        `[HyperFold] Emitted dist/i2flabs.hfold (${(built.buffer.length / 1024).toFixed(1)} KB from ${(built.totalRawBytes / 1024).toFixed(1)} KB raw · -${savedPct}% · ${built.slices.length} slices incl. ${chunkAssets.length} lazy JS chunks)`
+        `[HyperFold] Emitted dist/${hfoldFileName} (${(built.buffer.length / 1024).toFixed(1)} KB from ${(built.totalRawBytes / 1024).toFixed(1)} KB raw · -${savedPct}% · ${built.slices.length} slices incl. ${chunkAssets.length} lazy JS chunks)`
       );
     },
   };
