@@ -31,7 +31,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "Chau Quoc Alin",
-    role: "Co-Founder",
+    role: "Co-Founder, HCM",
     bio: "Engineering high-throughput asynchronous backends, fault-tolerant consensus meshes, and local-first runtimes.",
     image:
       "https://res.cloudinary.com/piperflow-cloud/image/upload/q_auto/f_auto/w_800/v1758989702/z7057383029458_90f9d1aba63c10c29f47a18a6ecd032a_xxfmqn.jpg",
@@ -57,7 +57,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "Hao Pham",
-    role: "Innovation Researcher",
+    role: "Innovation Researcher, HCM",
     bio: "Designing real-time data pipelines, formal telemetry streaming, and automated evaluation harnesses.",
     image:
       "https://res.cloudinary.com/piperflow-cloud/image/upload/q_auto/f_auto/v1775360056/4a2d4ff9-8c52-4abb-a8cf-e7b4a69aa637_rbarfn.jpg",
@@ -70,7 +70,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "Kiet Vu",
-    role: "Innovation Researcher",
+    role: "Innovation Researcher, HCM",
     bio: "Building end-to-end full-stack web applications, responsive interactive interfaces, scalable APIs, and production cloud services.",
     image:
       "https://res.cloudinary.com/piperflow-cloud/image/upload/v1797501229/Kietvpt_AI_Gen_-_Ki%E1%BB%87t_V%C5%A9_1_u1rewg.png",
@@ -83,7 +83,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "Viet Pham",
-    role: "Innovation Researcher",
+    role: "Innovation Researcher, Da Nang",
     bio: "Conducting offensive security research, adversarial red-teaming, exploit analysis, and zero-trust runtime hardening.",
     image:
       "https://res.cloudinary.com/piperflow-cloud/image/upload/v1797500545/45cccdd1-432a-4153-89b4-af4a16147369_dov07n.jpg",
